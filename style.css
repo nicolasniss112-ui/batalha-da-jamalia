@@ -37,3 +37,11 @@ input{font:16px Barlow;width:100%;padding:12px;border-radius:10px;border:1px sol
 .vid{aspect-ratio:16/9;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),#000);color:#fff;font-family:Unbounded;margin-bottom:12px}
 footer{text-align:center;padding:40px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.hub a{display:block;text-decoration:none;color:var(--txt)}
+.hub a:hover,.hub a:focus-visible{border-color:var(--red);outline:none}
+.hub .go{color:var(--red);font-weight:600;margin-top:12px;display:block}
+.ptitle{padding-top:60px;padding-bottom:0}.ptitle h1{font-size:clamp(36px,8vw,72px);color:var(--red);text-shadow:0 0 30px var(--glow)}
+nav a.here{background:var(--red);color:#fff}
+.card{animation:float 6s ease-in-out infinite}.card:nth-child(2n){animation-delay:-3s}
+@keyframes float{50%{translate:0 -6px}}
