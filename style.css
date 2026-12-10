@@ -45,3 +45,30 @@ footer{text-align:center;padding:40px;color:var(--mute)}
 nav a.here{background:var(--red);color:#fff}
 .card{animation:float 6s ease-in-out infinite}.card:nth-child(2n){animation-delay:-3s}
 @keyframes float{50%{translate:0 -6px}}
+
+/* ===== HOME: carrossel de anomalias 2030 ===== */
+.anom{max-width:1400px}
+.stage{position:relative;border:1px solid var(--line);border-radius:24px;background:var(--panel);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,30,60,.08),0 30px 80px -25px var(--glow);overflow:hidden}
+.stage::before,.stage::after{content:"";position:absolute;width:44px;height:44px;border:3px solid var(--red);z-index:2;pointer-events:none}
+.stage::before{top:14px;left:14px;border-right:0;border-bottom:0}.stage::after{bottom:14px;right:14px;border-left:0;border-top:0}
+.scan{position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,30,60,.05) 3px 4px)}
+.scan::after{content:"";position:absolute;left:0;right:0;height:120px;background:linear-gradient(transparent,var(--glow),transparent);opacity:.35;animation:sweep 5s linear infinite}
+@keyframes sweep{from{top:-120px}to{top:100%}}
+.viewport{overflow:hidden}
+.slide{min-width:100%;display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px);min-height:clamp(380px,48vh,520px)}
+.big{font-family:Unbounded,Impact,sans-serif;font-weight:800;font-size:clamp(90px,16vw,240px);line-height:.85;color:transparent;-webkit-text-stroke:2px var(--red);text-shadow:0 0 50px var(--glow)}
+.meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.live{color:var(--red);font-weight:600;letter-spacing:.12em;font-size:15px;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.slide h3{font-size:clamp(30px,5vw,60px);color:var(--txt);margin:0 0 18px;text-shadow:3px 0 0 var(--glow),-3px 0 0 rgba(255,30,60,.25)}
+.slide p{font-size:clamp(18px,1.6vw,22px);max-width:62ch;color:var(--mute)}
+.stage .ctl{padding:0 clamp(28px,5vw,64px) 24px;margin:0;position:relative;z-index:3}
+.dots{display:flex;gap:8px;margin-left:8px}.count{margin-left:auto;color:var(--red);font-size:18px}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--red);box-shadow:0 0 12px var(--red);animation:fill 6s linear forwards}
+.stage:hover .prog i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+@media (max-width:700px){.slide{grid-template-columns:1fr}.big{font-size:80px}}
+/* acessórios flutuantes nas bordas */
+.deco span{position:fixed;z-index:-1;font-size:clamp(34px,4vw,60px);opacity:.75;filter:drop-shadow(0 0 14px var(--red));animation:drift 7s ease-in-out infinite;pointer-events:none}
+@keyframes drift{50%{transform:translateY(-18px) rotate(8deg)}}
+@media (max-width:1100px){.deco span{opacity:.25;font-size:30px}}
