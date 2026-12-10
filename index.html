@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Batalha da Jamalia — BDJ</title>
+<meta name="claude:search" content="Site futurista da Batalha da Jamalia (BDJ), batalha de rima de freestyle aos domingos no Centro de Barueri. Traz carrossel de momentos históricos, cards das edições, regulamento da Jamalia Cup, linha do tempo de acontecimentos e um hub de mídia com Rimagram, RimaTube e JamaliaCast. Visual vermelho neon sobre preto, estilo arena de esports e cultura de rap.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>BDJ</b><a href="#inicio">Início</a><a href="#edicoes">Edições</a><a href="#cup">Cup</a><a href="#acontecimentos">Acontecimentos</a><a href="#midia">Mídia</a></nav>
+
+<section id="inicio" class="hero">
+<h1>BDJ</h1>
+<p>Batalha da Jamalia. Domingo, Centro de Barueri. O plano é virar a maior batalha de rima do mundo — e passar a Batalha da Aldeia.</p>
+<div class="tags"><span class="tag">Centro de Barueri</span><span class="tag">Todo domingo</span><span class="tag">Rumo ao topo</span></div>
+</section>
+
+<section>
+<h2>Anomalias e momentos históricos</h2>
+<div class="panel car"><div class="track" id="track"></div>
+<div class="ctl"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Próximo">›</button><span id="dots" style="display:flex;gap:8px;margin-left:8px"></span></div></div>
+</section>
+
+<section id="edicoes"><h2>Edições</h2><div class="grid" id="eds"></div></section>
+
+<section id="cup"><h2>Edições Cup</h2>
+<div class="panel" style="margin-bottom:22px"><h3 style="font-size:26px;color:var(--red)">3ª Edição — Jamalia Cup</h3><p>Campeão: <b>Japa</b>, na final contra Neo. Placar da final: <span class="pend">PENDENTE</span></p></div>
+<div class="rules" id="rules"></div></section>
+
+<section id="acontecimentos"><h2>Acontecimentos</h2><div class="tl" id="tl"></div></section>
+
+<section id="midia"><h2>Hub de mídia</h2>
+<div class="tabs" role="tablist"><button class="on" data-t="rg">Rimagram</button><button data-t="rt">RimaTube</button><button data-t="jc">JamaliaCast</button></div>
+<div id="rg" class="grid"></div><div id="rt" class="grid" hidden></div><div id="jc" class="grid" hidden></div></section>
+
+<footer>Batalha da Jamalia · Barueri</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
