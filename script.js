@@ -3,17 +3,20 @@ const $ = id => document.getElementById(id);
 const pend = t => t.replace(/PENDENTE/g, '<span class="pend">PENDENTE</span>');
 const card = (h, body) => `<div class="panel card"><h3>${h}</h3>${body}</div>`;
 
+/* ===== ACONTECIMENTOS REAIS — JANEIRO / 2027 (usado na Home e em Acontecimentos) ===== */
+const JAN27 = [
+  ["1ª Edição · Inauguração de Trios", "Barreto bate o irmão na final", "Estreia em alto nível, com nomes gigantes da cena no palco e uma final eletrizante. Barreto bateu o próprio irmão, Jotape, na decisão e levantou o caneco ao lado de Devilzinha e Neo (do Rio de Janeiro)."],
+  ["2ª Edição · Clássico na final", "Levinsk vs Grafitteh", "Levinsk e Grafitteh fizeram uma grande final, de altíssimo nível técnico e muita intensidade, e consolidaram o duelo entre dois nomes fortíssimos da casa."],
+  ["3ª Edição · Jamalia Cup", "O sistema mais doido já visto", "Formato insano: suíço, repescagem, easy mode de 10s, hard mode de 5s, caixa de objetos, temático e acapella. Japa e Neo amassaram ao longo do torneio, mas no fim deu o japonês baiano: Japa campeão em cima de Neo."],
+  ["Anomalia · Batalha das Minas", "O protagonismo de Winnit e Lili", "Na edição das minas, Winnit (homem trans) se destacou de forma absurda, com muita presença e rima. Para Lili, a noite foi histórica: derrubou Clara Lima e Kaemy, nada menos que a única mulher campeã nacional, amassando no caminho."],
+  ["5ª Edição · Melhores do Mês", "Zebra histórica do prodígio Tito", "Aos 15 anos, o mirim Tito encarou Jotape, um dos maiores da história e atual campeão nacional, e conquistou o título dos Melhores do Mês. Virou o assunto do mês inteiro na cena."]
+];
+
 /* ===== HOME: carrossel ===== */
 if (page === 'index') {
-  const S = [
-    ["1ª Edição", "Trio 03 campeão", "Trio 03 venceu o Trio 02 por 3 a 1 na edição de estreia."],
-    ["2ª Edição", "Levinsk vs Grafitteh", "O confronto que marcou a segunda edição. Resultado: PENDENTE."],
-    ["3ª Edição — Jamalia Cup", "Japa campeão", "Formato suíço com repescagem e rounds temáticos. Japa levou o título sobre Neo."],
-    ["Batalha das Minas", "Winnit e Lili", "Destaques diante de Clara Lima e Kaemy. Resultado: PENDENTE."],
-    ["Melhores do Mês", "A zebra de Tito", "Aos 15 anos, Tito derrubou Jotapê."]
-  ];
+  const S = JAN27;
   const track = $('track'), dots = $('dots'); let i = 0;
-  track.innerHTML = S.map(s => `<div class="slide"><span class="lbl">${s[0]}</span><h3>${s[1]}</h3><p>${pend(s[2])}</p></div>`).join('');
+  track.innerHTML = S.map(s => `<div class="slide"><span class="tag">${s[0]}</span> <span class="lbl">Janeiro / 2027</span><h3>${s[1]}</h3><p>${pend(s[2])}</p></div>`).join('');
   dots.innerHTML = S.map((_, k) => `<button class="dot" aria-label="Momento ${k + 1}" data-k="${k}"></button>`).join('');
   const go = n => { i = (n + S.length) % S.length; track.style.transform = `translateX(-${i * 100}%)`; dots.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k == i)); };
   $('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1);
@@ -57,15 +60,7 @@ if (page === 'cup') {
 
 /* ===== ACONTECIMENTOS ===== */
 if (page === 'acontecimentos') {
-  const A = [
-    ["1ª Edição", "Trio 03 campeão. Placar 3 a 1 sobre o Trio 02."],
-    ["2ª Edição", "Levinsk e Grafitteh fazem o duelo da noite."],
-    ["3ª Edição — Jamalia Cup", "Estreia do formato Cup. Japa campeão sobre Neo."],
-    ["Batalha das Minas", "Winnit e Lili encaram Clara Lima e Kaemy."],
-    ["Melhores do Mês", "Tito, 15 anos, vence Jotapê."],
-    ["6ª Edição — Jamalia Cup de Duplas", "Resultado PENDENTE."]
-  ];
-  main.innerHTML = `<div class="tl">${A.map(a => `<div class="panel"><span class="lbl">Mês: <span class="pend">PENDENTE</span></span><h3 style="font-size:20px;margin:6px 0">${a[0]}</h3><p>${pend(a[1])}</p></div>`).join('')}</div>`;
+  main.innerHTML = `<h2>Janeiro / 2027</h2><div class="tl">${JAN27.map(a => `<div class="panel card"><span class="tag">${a[0]}</span><p class="lbl" style="margin-top:10px">Data: <span class="pend">PENDENTE</span></p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a[1]}</h3><p>${a[2]}</p></div>`).join('')}</div>`;
 }
 
 /* ===== RIMAGRAM ===== */
