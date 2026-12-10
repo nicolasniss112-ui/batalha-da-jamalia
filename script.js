@@ -16,14 +16,22 @@ const JAN27 = [
 if (page === 'index') {
   const S = JAN27;
   const track = $('track'), dots = $('dots'); let i = 0;
-  track.innerHTML = S.map(s => `<div class="slide"><span class="tag">${s[0]}</span> <span class="lbl">Janeiro / 2027</span><h3>${s[1]}</h3><p>${pend(s[2])}</p></div>`).join('');
+  track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s[0]}</span><span class="lbl">Janeiro / 2027</span><span class="live">● ANOMALIA</span></div><h3>${s[1]}</h3><p>${pend(s[2])}</p></div></div>`).join('');
   dots.innerHTML = S.map((_, k) => `<button class="dot" aria-label="Momento ${k + 1}" data-k="${k}"></button>`).join('');
-  const go = n => { i = (n + S.length) % S.length; track.style.transform = `translateX(-${i * 100}%)`; dots.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k == i)); };
+  const prog = $('prog'), stage = track.closest('.stage'); let auto;
+  const go = n => {
+    i = (n + S.length) % S.length;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k == i));
+    $('count').textContent = `0${i + 1} / 0${S.length}`;
+    prog.style.animation = 'none'; prog.offsetWidth; prog.style.animation = '';
+    clearInterval(auto); auto = setInterval(() => go(i + 1), 6000);
+  };
   $('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1);
   dots.onclick = e => e.target.dataset.k && go(+e.target.dataset.k);
+  stage.onmouseenter = () => clearInterval(auto);
+  stage.onmouseleave = () => go(i);
   go(0);
-  let auto = setInterval(() => go(i + 1), 6000);
-  track.parentElement.onmouseenter = () => clearInterval(auto);
 }
 
 const main = $('main');
