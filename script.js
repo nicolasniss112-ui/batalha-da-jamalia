@@ -24,8 +24,8 @@ const ED = {
        campeao: "Winnit", vice: "Lili", regras: "Melhor de 3 rounds (2x0 elimina) · bate e volta em todos os rounds", staff: STAFF },
   5: { m: "2027-01", nome: "5ª Edição — Melhores do Mês", formato: "Individual (11 MCs)", data: "31/01/27", local: "Centro de Barueri — Domingo (última do mês)",
        campeao: "Tito", vice: "Jotape", regras: "Pontos corridos (2 rodadas: 4 X1 + 1 triplo por rodada) → desempate do 4º lugar → semifinal (Top 4) → grande final", staff: STAFF },
-  6: { m: "2027-02", cup: true, nome: "6ª Edição — Jamalia Cup de Duplas", formato: "Jamalia Cup · Duplas", data: "07/02/27", campeao: "Big Mike e Youngui", sobre: "Prado e Salvador da Rima" },
-  7: { m: "2027-02", nome: "7ª Edição — Duplas Mistas", formato: "Duplas mistas", data: "14/02/27", campeao: "Big Mike e Luh do Click", sobre: "Xamuel e Devilzinha" },
+  6: { m: "2027-02", cup: true, nome: "6ª Edição — Jamalia Cup de Duplas", formato: "Jamalia Cup · Duplas", data: "07/02/27", campeao: "Big Mike e Youngui", vice: "Prado e Salvador da Rima", placar: "3x1", regras: "Campanha campeã: repescagem e virada por 3x2 na semifinal contra Jotape e Tito" },
+  7: { m: "2027-02", nome: "7ª Edição — Duplas Mistas", formato: "Duplas mistas", data: "14/02/27", campeao: "Big Mike e Luh do Click", vice: "Xamuel e Devilzinha", placar: "2x1" },
   8: { m: "2027-02", nome: "8ª Edição — Bate e Volta Temático", formato: "Bate e volta temático", data: null, campeao: "Mano Ayron", sobre: "Xamuel" },
   9: { m: "2027-02", nome: "9ª Edição — Melhores do Mês", formato: "Melhores do Mês", data: null, campeao: "Prado", sobre: "Devilzinha" }
 };
@@ -79,6 +79,47 @@ const ANOM_FEV = [
   { ed: 6, tag: "6ª Edição · Jamalia Cup de Duplas", titulo: "YOUNGUI SUBESTIMADO?", texto: "Youngui foi campeão da Jamalia Cup de Duplas ao lado de Big Mike, em cima de Prado e Salvador da Rima." }
 ];
 
+/* ---------- JamaliaCast: especiais do mês (8 tópicos cada) ---------- */
+const CAST_JAN = [{
+  titulo: "JamaliaCast — Especial de Janeiro", com: ["Tito", "Jotape", "Neo"],
+  topicos: [
+    ["Abertura: o mês de estreia", "Cinco domingos, cinco edições no Centro de Barueri. O que janeiro mostrou sobre a BDJ e a meta de passar a Batalha da Aldeia?"],
+    ["Irmão contra irmão na Inauguração", "Jotape conta como foi perder a final dos trios para o próprio irmão, Barreto. Neo conta como foi chegar do Rio de Janeiro e sair campeão com Barreto e Devilzinha."],
+    ["Neo: do título à final da Cup", "Campeão nos trios e vice na Jamalia Cup em duas semanas. O que mudou entre uma final e outra?"],
+    ["Jamalia Cup, o sistema mais doido", "Easy mode de 10s, hard mode de 5s, caixa de objetos, temático e acapella: qual round é o mais difícil? Neo analisa a final contra Japa, o japonês baiano."],
+    ["Levinsk x Grafitteh", "Análise da final da 2ª Edição: o que separou o campeão do vice numa final de nível tão alto?"],
+    ["A noite histórica das Venenosas", "Winnit campeã com muita presença e rima, e Lili derrubando Clara Lima e Kaemy. Qual o peso dessa edição para a cena?"],
+    ["Tito x Jotape: de parceiros a rivais", "No primeiro domingo, os dois estavam no mesmo trio, que foi vice. No último, decidiram o Melhores do Mês. Tito, aos 15 anos, conta a final; Jotape, atual campeão nacional, fala do respeito entre gerações."],
+    ["Bastidores e encerramento", "Como Douglas Din, Monge, Aluado, Nicolas Niss e Colombiana montaram o primeiro mês. Recado final de cada convidado."]
+  ]
+}];
+const CAST_FEV = [{
+  titulo: "JamaliaCast — Especial de Fevereiro", com: ["Big Mike (Bigão)", "Youngui", "Luh do Click"], obs: "Convidados sugeridos · alternativas: Prado, Xamuel ou Devilzinha",
+  topicos: [
+    ["Bigão, o bi consecutivo", "Dois domingos seguidos, dois títulos, dois parceiros diferentes. Como Big Mike explica essa sequência?"],
+    ["A campanha da Cup de Duplas", "Repescagem, virada por 3x2 na semifinal contra Jotape e Tito e 3x1 em Prado e Salvador da Rima na final de 07/02. Qual foi o momento em que a dupla virou a chave?"],
+    ["Youngui, o subestimado", "Como é ser colocado fora do radar principal e mostrar entrosamento, frieza e rima pesada para ser campeão logo na Jamalia Cup de Duplas?"],
+    ["Duplas Mistas com Luh do Click", "Química nova em uma semana e título por 2x1 sobre Xamuel e Devilzinha em 14/02. Como se monta uma dupla tão rápido?"],
+    ["Duplas vs. Individual", "Onde o MC se mostra mais? O que muda na estratégia quando a rima é dividida?"],
+    ["O recorte de Xamuel e Devilzinha", "Xamuel chegou às finais da 7ª e da 8ª Edição, e Devilzinha às da 7ª e da 9ª, sem título no mês. Bateu na trave ou foi o mês mais consistente dos dois?"],
+    ["O resto do mês", "Mano Ayron campeão do Bate e Volta Temático e Prado, vice na Cup de Duplas, campeão do Melhores do Mês sobre Devilzinha."],
+    ["Bastidores de Barueri", "Conversa com Douglas Din, Monge, Aluado, Nicolas Niss e Colombiana sobre o segundo mês da BDJ. Encerramento com os convidados."]
+  ]
+}];
+const CAST_MAR = [{
+  titulo: "JamaliaCast — Especial de Março", com: ["Barreto MC", "Big Mike", "Levinsk"], obs: "Convidados sugeridos · com participações e menções a Jotapê",
+  topicos: [
+    ["A tropa under na final de trios", "10ª Edição, 07/03: Jotapê encosta com os under, Okai e Blackoutt, e amassa o trio do Bigão (Big Mike, Devilzinha e Barreto) na final. Big Mike conta a final pelo lado de quem perdeu."],
+    ["O caminho da tropa under", "Passaram por Ravena, Naia e Sofia e viraram por 3x2 contra Xamuel, Levinsk e Clara Lima. Levinsk fala da eliminação: qual é o peso da tropa under na BDJ?"],
+    ["Levinsk, o \"rei das minas\"?", "Na 11ª Edição, Venenosas no 45s: 2x0 em Duda, 2x0 em Sol na Voz e 2x0 em Maria na semifinal. Vale o título de rei das minas da BDJ?"],
+    ["Outra final, mas o rei da métrica levou", "Levinsk volta a uma final, mas dessa vez quem leva é o rei da métrica. O que faltou para fechar?"],
+    ["Levinsk entre finais", "Eliminado nos trios, finalista nas Venenosas e semifinalista do Melhores do Mês. Ele virou o nome mais constante de março?"],
+    ["Jotapê fora na fase de grupos", "No Melhores do Mês, Jotapê cai nos grupos enquanto Levinsk passa na frente até a semi contra Big Mike. Provocação amistosa: quem manda na BDJ agora?"],
+    ["GOAT do freestyle vs. o girassol", "Big Mike faz uma final duríssima e digna do seu status, mas perde por 2x1 para Barreto MC na decisão do mês. Duelo de estilos: o que decidiu?"],
+    ["Bastidores de Barueri e o que vem", "Douglas Din, Monge, Aluado, Nicolas Niss e Colombiana sobre o terceiro mês. Rodada de provocações entre os convidados e encerramento."]
+  ]
+}];
+
 const dadosPorMes = {
   "2027-01": {
     anomalias: ANOM_JAN,
@@ -100,9 +141,7 @@ const dadosPorMes = {
       { tag: "4ª Edição", titulo: "Venenosas: Lili elimina Clara Lima e Kaemy" },
       { tag: "5ª Edição", titulo: "Melhores do Mês: Tito vs Jotape" }
     ],
-    jamaliacast: [
-      { titulo: "Episódio de janeiro", com: ["Tito", "Jotape", "Neo"], topicos: null }
-    ]
+    jamaliacast: CAST_JAN
   },
   "2027-02": {
     anomalias: ANOM_FEV,
@@ -122,13 +161,14 @@ const dadosPorMes = {
       { tag: "8ª Edição", titulo: "Final do Bate e Volta Temático: Mano Ayron vs Xamuel" },
       { tag: "9ª Edição", titulo: "Melhores do Mês: Prado vs Devilzinha" }
     ],
-    jamaliacast: [
-      { titulo: "Duplas vs. Individual", com: null, topicos: null },
-      { titulo: "Recorte de Xamuel e Devilzinha", com: null, topicos: null },
-      { titulo: "Bastidores de Barueri", com: ["Douglas Din", "Monge", "Aluado", "Nicolas Niss", "Colombiana"], topicos: null }
-    ]
+    jamaliacast: CAST_FEV
+
+  },
+  "2027-03": {
+    jamaliacast: CAST_MAR
   }
 };
+
 
 /* ---------- Mês selecionado (URL > localStorage > mês mais recente com dados) ---------- */
 const NOMES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
@@ -220,7 +260,7 @@ function render() {
   
 
   if (page === 'index') {
-    const S = d ? d.anomalias : [{ tag: nomeMes(mes), titulo: "Mês PENDENTE", texto: "Nenhuma anomalia registrada ainda para este mês.", data: null }];
+    const S = d?.anomalias ? d.anomalias : [{ tag: nomeMes(mes), titulo: "Mês PENDENTE", texto: "Nenhuma anomalia registrada ainda para este mês.", data: null }];
     const track = $('track'), dots = $('dots'), prog = $('prog'), stage = track.closest('.stage');
     let i = 0;
     track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s.tag}</span><span class="lbl">${s.ed ? pend(ED[s.ed].data) : nomeMes(mes)}</span><span class="live">● ANOMALIA</span></div><h3>${pend(s.titulo)}</h3><p>${pend(s.texto)}</p>${s.ed ? `<p style="margin-top:14px;font-size:20px">${podio(ED[s.ed])}</p>` : ''}${s.link ? `<a class="tag" style="display:inline-block;margin-top:16px;color:var(--red);text-decoration:none" href="${s.link[0]}?mes=${mes}">${s.link[1]} →</a>` : ''}</div></div>`).join('');
@@ -243,28 +283,31 @@ function render() {
   }
 
   if (page === 'acontecimentos') {
-    if (!d) { main.innerHTML = vazio(); return; }
+    if (!d?.acontecimentos) { main.innerHTML = vazio(); return; }
     main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="bloco">📊 Resumos oficiais</div><div class="grid" style="margin-bottom:60px">${edsDoMes().map(fichaEd).join('')}</div><div class="bloco">⚡ Acontecimentos</div><div class="tl">${d.acontecimentos.map(a => `<div class="panel card"><span class="tag">${a.tag}</span><p class="lbl" style="margin-top:10px">Data: ${pend(ED[a.ed].data)}</p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a.titulo}</h3><p>${a.texto}</p><p style="margin-top:12px">${podio(ED[a.ed])}</p></div>`).join('')}</div>`;
   }
 
   if (page === 'rimagram') {
-    if (!d) { main.innerHTML = vazio(); return; }
+    if (!d?.rimagram) { main.innerHTML = vazio(); return; }
     main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid">${d.rimagram.posts.map(p => `<div class="panel card"><div class="vid" style="aspect-ratio:1">BDJ</div><p><b>${p.autor}</b> ${p.legenda}</p>${p.marcados.length ? `<p style="margin-top:8px">${p.marcados.map(m => `<span class="at">${m}</span>`).join(' ')}</p>` : ''}<p class="lbl" style="margin-top:8px">Foto: ${P}</p></div>`).join('')}</div>`;
     main.appendChild(social('rimagram', d.rimagram.enquete));
   }
 
   if (page === 'rimatube') {
-    if (!d) { main.innerHTML = vazio(); return; }
+    if (!d?.rimatube) { main.innerHTML = vazio(); return; }
     main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid">${d.rimatube.map(v => `<div class="panel card"><div class="vid">▶</div><span class="tag">${v.tag}</span><h3 style="font-size:19px;margin-top:12px">${v.titulo}</h3><p class="lbl">Vídeo: ${P}</p></div>`).join('')}</div>`;
     main.appendChild(social('rimatube'));
   }
 
   if (page === 'jamaliacast') {
-    if (!d) { main.innerHTML = vazio(); return; }
-    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid">${d.jamaliacast.map(e => card(e.titulo,
-      `<p class="lbl">Com: ${e.com ? `<b style="color:var(--txt)">${e.com.join(', ')}</b>` : P}</p>
-       <p class="lbl">Tópicos: ${e.topicos ? '' : P}</p>${e.topicos ? `<ol class="topics">${e.topicos.map(t => `<li>${t}</li>`).join('')}</ol>` : ''}
-       <p class="lbl">Episódio: ${P}</p>`)).join('')}</div>`;
+    if (!d?.jamaliacast) { main.innerHTML = vazio(); return; }
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2>${d.jamaliacast.map(e => `<div class="panel" style="margin-bottom:28px">
+      <span class="tag">🎙️ Centro de Barueri</span><h3 style="font-size:clamp(24px,4vw,36px);margin:14px 0;color:var(--red)">${e.titulo}</h3>
+      <p>Convidados: <b>${e.com ? e.com.join(', ') : P}</b></p>${e.obs ? `<p class="lbl">${e.obs}</p>` : ''}
+      <p class="lbl" style="margin-top:8px">Apresentação: ${STAFF.apresentacao} · Beats: ${STAFF.dj} · Organização: ${STAFF.organizacao}</p>
+      <div class="bloco" style="margin-top:26px">Pauta · ${e.topicos ? e.topicos.length : 0} tópicos</div>
+      ${e.topicos ? `<div class="grid">${e.topicos.map((t, k) => `<div class="panel card"><span class="big" style="font-size:54px">${String(k + 1).padStart(2, '0')}</span><h3 style="font-size:20px;margin:8px 0">${t[0]}</h3><p>${t[1]}</p></div>`).join('')}</div>` : `<p>Tópicos: ${P}</p>`}
+      <p class="lbl" style="margin-top:18px">Episódio: ${P}</p></div>`).join('')}`;
   }
 }
 
