@@ -43,13 +43,13 @@ function fichaEd(e) {
 
 /* ---------- Acontecimentos de cada mês (ed = número da edição na ficha acima) ---------- */
 const JAN27 = [
-  { ed: 1, tag: "1ª Edição · Inauguração de Trios", titulo: "Barreto bate o irmão na final",
+  { ed: 1, tag: "1ª Edição · Trios", titulo: "Inauguração de Trios",
     texto: "Estreia em alto nível, com nomes gigantes da cena no palco e uma final eletrizante. Barreto bateu o próprio irmão, Jotape, na decisão e levantou o caneco ao lado de Devilzinha e Neo (do Rio de Janeiro)." },
-  { ed: 2, tag: "2ª Edição · Individual", titulo: "Clássico na final: Levinsk vs Grafitteh",
+  { ed: 2, tag: "2ª Edição · Individual", titulo: "Clássico na Final",
     texto: "Levinsk e Grafitteh fizeram uma grande final, de altíssimo nível técnico e muita intensidade, e consolidaram o duelo entre dois nomes fortíssimos da casa." },
-  { ed: 3, tag: "3ª Edição · Jamalia Cup", titulo: "O sistema mais doido já visto",
+  { ed: 3, tag: "3ª Edição · Jamalia Cup", titulo: "O sistema mais doido já visto — Jamalia Cup",
     texto: "Formato insano: suíço, repescagem, easy mode de 10s, hard mode de 5s, caixa de objetos, temático e acapella. Japa e Neo amassaram ao longo do torneio, mas no fim deu o japonês baiano: Japa campeão em cima de Neo." },
-  { ed: 4, tag: "4ª Edição · Venenosas", titulo: "O protagonismo de Winnit e Lili",
+  { ed: 4, tag: "4ª Edição · Venenosas", titulo: "Batalha das Minas e o protagonismo de Winnit e Lili",
     texto: "Na edição das minas, Winnit (homem trans) se destacou de forma absurda, com muita presença e rima. Para Lili, a noite foi histórica: derrubou Clara Lima e Kaemy, nada menos que a única mulher campeã nacional, amassando no caminho." },
   { ed: 5, tag: "5ª Edição · Melhores do Mês", titulo: "Zebra histórica do prodígio Tito",
     texto: "Aos 15 anos, o mirim Tito encarou Jotape, um dos maiores da história e atual campeão nacional, e conquistou o título dos Melhores do Mês. Virou o assunto do mês inteiro na cena." }
@@ -122,26 +122,40 @@ const MESES = NOMES.map((_, k) => `2027-${String(k + 1).padStart(2, '0')}`);
 const nomeMes = m => `${NOMES[+m.slice(5) - 1]} / ${m.slice(0, 4)}`;
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
                 set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-let mes = new URLSearchParams(location.search).get('mes') || store.get('bdj-mes');
-if (!MESES.includes(mes)) mes = Object.keys(dadosPorMes).sort().pop();
+let mes = new URLSearchParams(location.search).get('mes') || store.get('bdj-mes-v2');
+if (!MESES.includes(mes)) mes = Object.keys(dadosPorMes).sort()[0];
 const dados = () => dadosPorMes[mes] || null;
 
 function linkMes() {
-  document.querySelectorAll('nav a, .hub a').forEach(a => {
+  document.querySelectorAll('nav a, .hub a, #resumos a').forEach(a => {
     const base = a.getAttribute('href').split('?')[0];
     a.setAttribute('href', `${base}?mes=${mes}`);
   });
 }
 function setMes(m) {
-  mes = m; store.set('bdj-mes', m);
+  mes = m; store.set('bdj-mes-v2', m);
   history.replaceState(null, '', `${location.pathname}?mes=${m}`);
   linkMes(); seletor(); render();
 }
 function seletor() {
-  const box = $('mes'); if (!box) return;
-  box.innerHTML = MESES.map(m => `<button class="${m === mes ? 'on' : ''} ${dadosPorMes[m] ? 'has' : ''}" data-m="${m}" aria-pressed="${m === mes}">${NOMES[+m.slice(5) - 1].slice(0, 3).toUpperCase()} 27</button>`).join('');
-  box.onclick = e => e.target.dataset.m && setMes(e.target.dataset.m);
-  box.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  let dock = $('mesdock');
+  if (!dock) {
+    dock = document.createElement('div'); dock.id = 'mesdock'; dock.className = 'dock';
+    dock.innerHTML = `<button class="dk-arr" data-d="-1" aria-label="Mês anterior">◀</button>
+      <button class="dk-mid" aria-expanded="false" aria-label="Escolher mês"><span class="dk-k">◉ MÊS</span><span class="dk-m"></span></button>
+      <button class="dk-arr" data-d="1" aria-label="Próximo mês">▶</button><div class="dk-grid" hidden></div>`;
+    document.body.appendChild(dock);
+    const grid = dock.querySelector('.dk-grid'), mid = dock.querySelector('.dk-mid');
+    dock.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.d) setMes(MESES[(MESES.indexOf(mes) + +b.dataset.d + 12) % 12]);
+      else if (b.dataset.m) { grid.hidden = true; mid.setAttribute('aria-expanded', 'false'); setMes(b.dataset.m); }
+      else if (b === mid) { grid.hidden = !grid.hidden; mid.setAttribute('aria-expanded', String(!grid.hidden)); }
+    };
+    document.addEventListener('click', e => { if (!dock.contains(e.target)) { grid.hidden = true; mid.setAttribute('aria-expanded', 'false'); } });
+  }
+  dock.querySelector('.dk-m').textContent = `${NOMES[+mes.slice(5) - 1].slice(0, 3).toUpperCase()} / ${mes.slice(0, 4)}`;
+  dock.querySelector('.dk-grid').innerHTML = MESES.map(m => `<button class="${m === mes ? 'on' : ''} ${dadosPorMes[m] ? 'has' : ''}" data-m="${m}" aria-pressed="${m === mes}">${NOMES[+m.slice(5) - 1].slice(0, 3).toUpperCase()}</button>`).join('');
 }
 const vazio = () => `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel"><h3>Conteúdo do mês ${P}</h3><p class="lbl">Nada registrado ainda para este mês.</p></div>`;
 
@@ -166,8 +180,30 @@ function social(tipo, enquete) {
 const main = $('main');
 let carrosselAuto;
 
+const edsDoMes = () => Object.values(ED).filter(e => e.m === mes);
 function render() {
   const d = dados();
+  if (page === 'edicoes' || page === 'cup') {
+    const lista = edsDoMes().filter(e => !!e.cup === (page === 'cup'));
+    const grupos = [...new Set(lista.map(e => e.m))];
+    let html = lista.length ? '' : `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel" style="margin-bottom:60px"><h3>Nenhuma edição registrada ${P}</h3></div>`;
+    html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(fichaEd).join('')}</div>`).join('');
+    if (page === 'cup') {
+      const R = [
+        ["Entradas", "8 entradas"],
+        ["Rodada 1", "Confrontos por sorteio · 45s · melhor de 3"],
+        ["Rodada 2", "Confrontos por campanha · 45s · melhor de 3"],
+        ["Sistema suíço", "2-0 vai direto à semi · 1-1 vai à repescagem · 0-2 está fora"],
+        ["Repescagem", "Mata-mata · bate e volta · melhor de 3"],
+        ["Semifinal e final", "Melhor de 5: caixa de objetos, round temático, easy mode (10s), hard mode (5s) e acapella"],
+        ["Trios", "Bate e volta X1"]
+      ];
+      html += `<h2>Regulamento da Cup</h2><div class="rules">${R.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('')}</div>`;
+    }
+    main.innerHTML = html;
+  }
+  
+  
 
   if (page === 'index') {
     const S = d ? d.anomalias : [{ tag: nomeMes(mes), titulo: "Mês PENDENTE", texto: "Nenhuma anomalia registrada ainda para este mês.", data: null }];
@@ -188,11 +224,13 @@ function render() {
     stage.onmouseenter = () => clearInterval(carrosselAuto);
     stage.onmouseleave = () => go(i);
     go(0);
+    const eds = edsDoMes();
+    $('resumos').innerHTML = eds.length ? eds.map(e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="${e.cup ? 'cup' : 'edicoes'}.html?mes=${mes}"><span class="tag">${pend(e.data)}</span><h3 style="margin-top:12px">${e.nome}</h3><p>${podio(e)}</p></a>`).join('') : `<div class="panel"><h3>Resumos ${P}</h3></div>`;
   }
 
   if (page === 'acontecimentos') {
     if (!d) { main.innerHTML = vazio(); return; }
-    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="tl">${d.acontecimentos.map(a => `<div class="panel card"><span class="tag">${a.tag}</span><p class="lbl" style="margin-top:10px">Data: ${pend(ED[a.ed].data)}</p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a.titulo}</h3><p>${a.texto}</p><p style="margin-top:12px">${podio(ED[a.ed])}</p></div>`).join('')}</div>`;
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="bloco">📊 Resumos oficiais</div><div class="grid" style="margin-bottom:60px">${edsDoMes().map(fichaEd).join('')}</div><div class="bloco">⚡ Acontecimentos</div><div class="tl">${d.acontecimentos.map(a => `<div class="panel card"><span class="tag">${a.tag}</span><p class="lbl" style="margin-top:10px">Data: ${pend(ED[a.ed].data)}</p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a.titulo}</h3><p>${a.texto}</p><p style="margin-top:12px">${podio(ED[a.ed])}</p></div>`).join('')}</div>`;
   }
 
   if (page === 'rimagram') {
@@ -217,28 +255,9 @@ function render() {
 }
 
 /* ---------- Páginas sem mês: Edições e Cup ---------- */
-if (page === 'edicoes' || page === 'cup') {
-  const lista = Object.values(ED).filter(e => !!e.cup === (page === 'cup'));
-  const grupos = [...new Set(lista.map(e => e.m))];
-  let html = grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(fichaEd).join('')}</div>`).join('');
-  if (page === 'cup') {
-    const R = [
-      ["Entradas", "8 entradas"],
-      ["Rodada 1", "Confrontos por sorteio · 45s · melhor de 3"],
-      ["Rodada 2", "Confrontos por campanha · 45s · melhor de 3"],
-      ["Sistema suíço", "2-0 vai direto à semi · 1-1 vai à repescagem · 0-2 está fora"],
-      ["Repescagem", "Mata-mata · bate e volta · melhor de 3"],
-      ["Semifinal e final", "Melhor de 5: caixa de objetos, round temático, easy mode (10s), hard mode (5s) e acapella"],
-      ["Trios", "Bate e volta X1"]
-    ];
-    html += `<h2>Regulamento da Cup</h2><div class="rules">${R.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('')}</div>`;
-  }
-  main.innerHTML = html;
-}
-
 /* ---------- Início ---------- */
-if (['index', 'acontecimentos', 'rimagram', 'rimatube', 'jamaliacast'].includes(page)) {
-  store.set('bdj-mes', mes);
+{
+  store.set('bdj-mes-v2', mes);
   seletor(); render();
 }
 linkMes();
