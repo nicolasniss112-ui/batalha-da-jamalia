@@ -65,9 +65,23 @@ const FEV27 = [
     texto: "Prado conquistou o Melhores do Mês sobre Devilzinha." }
 ];
 
+/* ---------- Anomalias (carrossel da Home) ---------- */
+const textoDe = (lista, ed) => lista.find(a => a.ed === ed).texto;
+const ANOM_JAN = [
+  { ed: 5, tag: "5ª Edição · Melhores do Mês", titulo: "TITO VENCE JOTAPE E GANHA O PRÊMIO DE MELHOR MC DO MÊS", texto: textoDe(JAN27, 5) },
+  { ed: 2, tag: "2ª Edição · Individual", titulo: "LEVINSK E GRAFITTEH PROTAGONIZARAM A MELHOR DO ANO???", texto: textoDe(JAN27, 2) },
+  { ed: 3, tag: "3ª Edição · Jamalia Cup", titulo: "JAMALIA CUP? OQ E ISSO? ACESSE O REGULAMENTO!", texto: textoDe(JAN27, 3), link: ["cup.html", "Ver regulamento da Cup"] },
+  { ed: 4, tag: "4ª Edição · Venenosas", titulo: "LILI TIROU DUAS FINALISTA DE NACIONAIS", texto: textoDe(JAN27, 4) },
+  { ed: 1, tag: "1ª Edição · Trios", titulo: "BARRETO AMASSA JOTA NA FINAL DA INAUGURAÇÃO", texto: textoDe(JAN27, 1) }
+];
+const ANOM_FEV = [
+  { ed: 7, tag: "6ª e 7ª Edição · Duplas", titulo: "BIGÃO CONSEGUE O BI CONSECUTIVO DA JAMALIA", texto: "Big Mike foi campeão da 6ª Edição (Jamalia Cup de Duplas), ao lado de Youngui, e da 7ª Edição (Duplas Mistas), ao lado de Luh do Click." },
+  { ed: 6, tag: "6ª Edição · Jamalia Cup de Duplas", titulo: "YOUNGUI SUBESTIMADO?", texto: "Youngui foi campeão da Jamalia Cup de Duplas ao lado de Big Mike, em cima de Prado e Salvador da Rima." }
+];
+
 const dadosPorMes = {
   "2027-01": {
-    anomalias: JAN27,
+    anomalias: ANOM_JAN,
     acontecimentos: JAN27,
     rimagram: {
       posts: [
@@ -91,7 +105,7 @@ const dadosPorMes = {
     ]
   },
   "2027-02": {
-    anomalias: FEV27,
+    anomalias: ANOM_FEV,
     acontecimentos: FEV27,
     rimagram: {
       posts: [
@@ -209,7 +223,7 @@ function render() {
     const S = d ? d.anomalias : [{ tag: nomeMes(mes), titulo: "Mês PENDENTE", texto: "Nenhuma anomalia registrada ainda para este mês.", data: null }];
     const track = $('track'), dots = $('dots'), prog = $('prog'), stage = track.closest('.stage');
     let i = 0;
-    track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s.tag}</span><span class="lbl">${s.ed ? pend(ED[s.ed].data) : nomeMes(mes)}</span><span class="live">● ANOMALIA</span></div><h3>${pend(s.titulo)}</h3><p>${pend(s.texto)}</p>${s.ed ? `<p style="margin-top:14px;font-size:20px">${podio(ED[s.ed])}</p>` : ''}</div></div>`).join('');
+    track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s.tag}</span><span class="lbl">${s.ed ? pend(ED[s.ed].data) : nomeMes(mes)}</span><span class="live">● ANOMALIA</span></div><h3>${pend(s.titulo)}</h3><p>${pend(s.texto)}</p>${s.ed ? `<p style="margin-top:14px;font-size:20px">${podio(ED[s.ed])}</p>` : ''}${s.link ? `<a class="tag" style="display:inline-block;margin-top:16px;color:var(--red);text-decoration:none" href="${s.link[0]}?mes=${mes}">${s.link[1]} →</a>` : ''}</div></div>`).join('');
     dots.innerHTML = S.map((_, k) => `<button class="dot" aria-label="Momento ${k + 1}" data-k="${k}"></button>`).join('');
     const go = n => {
       i = (n + S.length) % S.length;
