@@ -1,103 +1,244 @@
+/* =========================================================
+   BDJ — script único do site
+   Dados por mês: edite só "dadosPorMes" para atualizar
+   Home (anomalias), Acontecimentos, Rimagram, RimaTube e JamaliaCast.
+   ========================================================= */
 const page = document.body.dataset.page;
 const $ = id => document.getElementById(id);
-const pend = t => t.replace(/PENDENTE/g, '<span class="pend">PENDENTE</span>');
+const P = '<span class="pend">PENDENTE</span>';
+const pend = t => String(t ?? 'PENDENTE').replace(/PENDENTE/g, P);
 const card = (h, body) => `<div class="panel card"><h3>${h}</h3>${body}</div>`;
+const esc = t => t.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
 
-/* ===== ACONTECIMENTOS REAIS — JANEIRO / 2027 (usado na Home e em Acontecimentos) ===== */
+/* ---------- Ficha oficial de cada edição (Edições, Cup, Acontecimentos e Home usam esta lista) ---------- */
+const STAFF = { apresentacao: "Douglas Din e Monge", dj: "Aluado", organizacao: "Nicolas Niss e Colombiana" };
+const ED = {
+  1: { m: "2027-01", nome: "1ª Edição — Inauguração da BDJ", formato: "Trios", data: "03/01/27", local: "Centro de Barueri — Domingo",
+       campeao: "Trio 03 — Barreto, Devilzinha e Neo", vice: "Trio 02 — Jotapê, Duda e Tito", placar: "3 a 1",
+       regras: "Primeiro a 3 pontos (até o 5º round) · bate e volta em todos os rounds (1º e 2º rounds: Trio · 3º, 4º e 5º rounds: X1)", staff: STAFF },
+  2: { m: "2027-01", nome: "2ª Edição", formato: "Individual · 45s", data: "10/01/27", local: "Centro de Barueri — Domingo",
+       campeao: "Levinsk", vice: "Grafitteh", staff: STAFF },
+  3: { m: "2027-01", cup: true, nome: "3ª Edição — Jamalia Cup (1ª edição da Cup)", formato: "Jamalia Cup · Individual", data: "17/01/27", local: "Centro de Barueri — Domingo",
+       campeao: "Japa", vice: "Neo", staff: STAFF },
+  4: { m: "2027-01", nome: "4ª Edição — Venenosas", formato: "Somente mulheres e pessoas trans", data: "24/01/27", local: "Centro de Barueri — Domingo",
+       campeao: "Winnit", vice: "Lili", regras: "Melhor de 3 rounds (2x0 elimina) · bate e volta em todos os rounds", staff: STAFF },
+  5: { m: "2027-01", nome: "5ª Edição — Melhores do Mês", formato: "Individual (11 MCs)", data: "31/01/27", local: "Centro de Barueri — Domingo (última do mês)",
+       campeao: "Tito", vice: "Jotape", regras: "Pontos corridos (2 rodadas: 4 X1 + 1 triplo por rodada) → desempate do 4º lugar → semifinal (Top 4) → grande final", staff: STAFF },
+  6: { m: "2027-02", cup: true, nome: "6ª Edição — Jamalia Cup de Duplas", formato: "Jamalia Cup · Duplas", data: "07/02/27", campeao: "Big Mike e Youngui", sobre: "Prado e Salvador da Rima" },
+  7: { m: "2027-02", nome: "7ª Edição — Duplas Mistas", formato: "Duplas mistas", data: "14/02/27", campeao: "Big Mike e Luh do Click", sobre: "Xamuel e Devilzinha" },
+  8: { m: "2027-02", nome: "8ª Edição — Bate e Volta Temático", formato: "Bate e volta temático", data: null, campeao: "Mano Ayron", sobre: "Xamuel" },
+  9: { m: "2027-02", nome: "9ª Edição — Melhores do Mês", formato: "Melhores do Mês", data: null, campeao: "Prado", sobre: "Devilzinha" }
+};
+const podio = e => `🏆 <b>${e.campeao}</b>` + (e.vice ? ` · 🥈 Vice: ${e.vice}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
+function fichaEd(e) {
+  const linha = (rot, val) => `<p class="lbl" style="margin-top:6px">${rot}: <span style="color:var(--txt)">${pend(val)}</span></p>`;
+  return card(e.nome, `<span class="tag">${e.formato}</span>
+    <p style="margin-top:14px">🏆 Campeão: <b>${e.campeao}</b></p>
+    <p>${e.vice ? `🥈 Vice: ${e.vice}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
+    ${e.placar ? linha('Placar da final', e.placar) : ''}
+    ${linha('Data', e.data)}${linha('Local', e.local)}
+    ${e.regras ? linha('Regras', e.regras) : ''}
+    ${linha('Apresentação', e.staff?.apresentacao)}${linha('DJ / Beats', e.staff?.dj)}${linha('Organização', e.staff?.organizacao)}`);
+}
+
+/* ---------- Acontecimentos de cada mês (ed = número da edição na ficha acima) ---------- */
 const JAN27 = [
-  ["1ª Edição · Inauguração de Trios", "Barreto bate o irmão na final", "Estreia em alto nível, com nomes gigantes da cena no palco e uma final eletrizante. Barreto bateu o próprio irmão, Jotape, na decisão e levantou o caneco ao lado de Devilzinha e Neo (do Rio de Janeiro)."],
-  ["2ª Edição · Clássico na final", "Levinsk vs Grafitteh", "Levinsk e Grafitteh fizeram uma grande final, de altíssimo nível técnico e muita intensidade, e consolidaram o duelo entre dois nomes fortíssimos da casa."],
-  ["3ª Edição · Jamalia Cup", "O sistema mais doido já visto", "Formato insano: suíço, repescagem, easy mode de 10s, hard mode de 5s, caixa de objetos, temático e acapella. Japa e Neo amassaram ao longo do torneio, mas no fim deu o japonês baiano: Japa campeão em cima de Neo."],
-  ["Anomalia · Batalha das Minas", "O protagonismo de Winnit e Lili", "Na edição das minas, Winnit (homem trans) se destacou de forma absurda, com muita presença e rima. Para Lili, a noite foi histórica: derrubou Clara Lima e Kaemy, nada menos que a única mulher campeã nacional, amassando no caminho."],
-  ["5ª Edição · Melhores do Mês", "Zebra histórica do prodígio Tito", "Aos 15 anos, o mirim Tito encarou Jotape, um dos maiores da história e atual campeão nacional, e conquistou o título dos Melhores do Mês. Virou o assunto do mês inteiro na cena."]
+  { ed: 1, tag: "1ª Edição · Inauguração de Trios", titulo: "Barreto bate o irmão na final",
+    texto: "Estreia em alto nível, com nomes gigantes da cena no palco e uma final eletrizante. Barreto bateu o próprio irmão, Jotape, na decisão e levantou o caneco ao lado de Devilzinha e Neo (do Rio de Janeiro)." },
+  { ed: 2, tag: "2ª Edição · Individual", titulo: "Clássico na final: Levinsk vs Grafitteh",
+    texto: "Levinsk e Grafitteh fizeram uma grande final, de altíssimo nível técnico e muita intensidade, e consolidaram o duelo entre dois nomes fortíssimos da casa." },
+  { ed: 3, tag: "3ª Edição · Jamalia Cup", titulo: "O sistema mais doido já visto",
+    texto: "Formato insano: suíço, repescagem, easy mode de 10s, hard mode de 5s, caixa de objetos, temático e acapella. Japa e Neo amassaram ao longo do torneio, mas no fim deu o japonês baiano: Japa campeão em cima de Neo." },
+  { ed: 4, tag: "4ª Edição · Venenosas", titulo: "O protagonismo de Winnit e Lili",
+    texto: "Na edição das minas, Winnit (homem trans) se destacou de forma absurda, com muita presença e rima. Para Lili, a noite foi histórica: derrubou Clara Lima e Kaemy, nada menos que a única mulher campeã nacional, amassando no caminho." },
+  { ed: 5, tag: "5ª Edição · Melhores do Mês", titulo: "Zebra histórica do prodígio Tito",
+    texto: "Aos 15 anos, o mirim Tito encarou Jotape, um dos maiores da história e atual campeão nacional, e conquistou o título dos Melhores do Mês. Virou o assunto do mês inteiro na cena." }
+];
+const FEV27 = [
+  { ed: 6, tag: "6ª Edição · Jamalia Cup de Duplas", titulo: "Big Mike e Youngui campeões",
+    texto: "Na Jamalia Cup de Duplas, Big Mike e Youngui foram campeões em cima de Prado e Salvador da Rima." },
+  { ed: 7, tag: "7ª Edição · Duplas Mistas", titulo: "Big Mike de novo no topo, agora com Luh do Click",
+    texto: "Big Mike e Luh do Click foram campeões das Duplas Mistas sobre Xamuel e Devilzinha." },
+  { ed: 8, tag: "8ª Edição · Bate e Volta Temático", titulo: "Mano Ayron campeão",
+    texto: "No bate e volta temático, Mano Ayron foi campeão sobre Xamuel." },
+  { ed: 9, tag: "9ª Edição · Melhores do Mês", titulo: "Prado é o Melhor do Mês",
+    texto: "Prado conquistou o Melhores do Mês sobre Devilzinha." }
 ];
 
-/* ===== HOME: carrossel ===== */
-if (page === 'index') {
-  const S = JAN27;
-  const track = $('track'), dots = $('dots'); let i = 0;
-  track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s[0]}</span><span class="lbl">Janeiro / 2027</span><span class="live">● ANOMALIA</span></div><h3>${s[1]}</h3><p>${pend(s[2])}</p></div></div>`).join('');
-  dots.innerHTML = S.map((_, k) => `<button class="dot" aria-label="Momento ${k + 1}" data-k="${k}"></button>`).join('');
-  const prog = $('prog'), stage = track.closest('.stage'); let auto;
-  const go = n => {
-    i = (n + S.length) % S.length;
-    track.style.transform = `translateX(-${i * 100}%)`;
-    dots.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k == i));
-    $('count').textContent = `0${i + 1} / 0${S.length}`;
-    prog.style.animation = 'none'; prog.offsetWidth; prog.style.animation = '';
-    clearInterval(auto); auto = setInterval(() => go(i + 1), 6000);
-  };
-  $('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1);
-  dots.onclick = e => e.target.dataset.k && go(+e.target.dataset.k);
-  stage.onmouseenter = () => clearInterval(auto);
-  stage.onmouseleave = () => go(i);
-  go(0);
+const dadosPorMes = {
+  "2027-01": {
+    anomalias: JAN27,
+    acontecimentos: JAN27,
+    rimagram: {
+      posts: [
+        { autor: "@batalhadajamalia", legenda: "Barreto, Devilzinha e Neo campeões da 1ª Edição de Trios, com Barreto batendo o irmão Jotape na final.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "Levinsk vs Grafitteh: a final da 2ª Edição.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "Japa é o campeão da 3ª Edição, a Jamalia Cup, em cima de Neo.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "4ª Edição, Venenosas: Winnit campeã e Lili vice, numa noite de destaque para as duas.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "Tito, 15 anos, campeão do Melhores do Mês sobre Jotape.", marcados: [] }
+      ],
+      enquete: { pergunta: "Momento mais insano de janeiro?", opcoes: ["Zebra do Tito", "Título do Japa", "Barreto campeão sobre o irmão", "Winnit e Lili nas Venenosas"] }
+    },
+    rimatube: [
+      { tag: "1ª Edição", titulo: "Final: trio de Barreto, Devilzinha e Neo vs trio de Jotape" },
+      { tag: "2ª Edição", titulo: "Final: Levinsk vs Grafitteh" },
+      { tag: "3ª Edição", titulo: "Final da Jamalia Cup: Japa vs Neo" },
+      { tag: "4ª Edição", titulo: "Venenosas: Lili elimina Clara Lima e Kaemy" },
+      { tag: "5ª Edição", titulo: "Melhores do Mês: Tito vs Jotape" }
+    ],
+    jamaliacast: [
+      { titulo: "Episódio de janeiro", com: ["Tito", "Jotape", "Neo"], topicos: null }
+    ]
+  },
+  "2027-02": {
+    anomalias: FEV27,
+    acontecimentos: FEV27,
+    rimagram: {
+      posts: [
+        { autor: "@batalhadajamalia", legenda: "Big Mike e Youngui campeões da 6ª Edição, a Jamalia Cup de Duplas, sobre Prado e Salvador da Rima.", marcados: ["@bigmike.mc", "@prado.mc"] },
+        { autor: "@batalhadajamalia", legenda: "Big Mike e Luh do Click campeões da 7ª Edição, Duplas Mistas, sobre Xamuel e Devilzinha.", marcados: ["@bigmike.mc", "@luhdoclick", "@xamuelmc"] },
+        { autor: "@batalhadajamalia", legenda: "Mano Ayron campeão da 8ª Edição, Bate e Volta Temático, sobre Xamuel.", marcados: ["@manoayron_", "@xamuelmc"] },
+        { autor: "@batalhadajamalia", legenda: "Prado campeão da 9ª Edição, Melhores do Mês, sobre Devilzinha.", marcados: ["@prado.mc"] }
+      ],
+      enquete: { pergunta: "Destaque de fevereiro?", opcoes: ["Big Mike campeão duas vezes", "Mano Ayron no temático", "Prado no Melhores do Mês"] }
+    },
+    rimatube: [
+      { tag: "6ª Edição", titulo: "Final da Cup de Duplas: Big Mike e Youngui vs Prado e Salvador da Rima" },
+      { tag: "7ª Edição", titulo: "Final das Duplas Mistas: Big Mike e Luh do Click vs Xamuel e Devilzinha" },
+      { tag: "8ª Edição", titulo: "Final do Bate e Volta Temático: Mano Ayron vs Xamuel" },
+      { tag: "9ª Edição", titulo: "Melhores do Mês: Prado vs Devilzinha" }
+    ],
+    jamaliacast: [
+      { titulo: "Duplas vs. Individual", com: null, topicos: null },
+      { titulo: "Recorte de Xamuel e Devilzinha", com: null, topicos: null },
+      { titulo: "Bastidores de Barueri", com: ["Douglas Din", "Monge", "Aluado", "Nicolas Niss", "Colombiana"], topicos: null }
+    ]
+  }
+};
+
+/* ---------- Mês selecionado (URL > localStorage > mês mais recente com dados) ---------- */
+const NOMES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+const MESES = NOMES.map((_, k) => `2027-${String(k + 1).padStart(2, '0')}`);
+const nomeMes = m => `${NOMES[+m.slice(5) - 1]} / ${m.slice(0, 4)}`;
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+let mes = new URLSearchParams(location.search).get('mes') || store.get('bdj-mes');
+if (!MESES.includes(mes)) mes = Object.keys(dadosPorMes).sort().pop();
+const dados = () => dadosPorMes[mes] || null;
+
+function linkMes() {
+  document.querySelectorAll('nav a, .hub a').forEach(a => {
+    const base = a.getAttribute('href').split('?')[0];
+    a.setAttribute('href', `${base}?mes=${mes}`);
+  });
 }
-
-const main = $('main');
-
-/* ===== EDIÇÕES (sem Cup) ===== */
-if (page === 'edicoes') {
-  const E = [
-    ["1ª Edição", "Trios", "Trio 03 campeão sobre Trio 02, 3 a 1"],
-    ["2ª Edição", "Individual", "Destaque: Levinsk vs Grafitteh · Campeão PENDENTE"],
-    ["Batalha das Minas", "PENDENTE", "Destaques: Winnit e Lili vs Clara Lima e Kaemy · Campeã PENDENTE"],
-    ["Melhores do Mês", "PENDENTE", "Zebra: Tito (15 anos) venceu Jotapê · Campeão PENDENTE"]
-  ];
-  main.innerHTML = `<div class="grid">${E.map(e => card(e[0], `<p class="lbl">Formato: ${pend(e[1])}</p><p>${pend(e[2])}</p>`)).join('')}</div>`;
+function setMes(m) {
+  mes = m; store.set('bdj-mes', m);
+  history.replaceState(null, '', `${location.pathname}?mes=${m}`);
+  linkMes(); seletor(); render();
 }
-
-/* ===== CUP ===== */
-if (page === 'cup') {
-  const C = [
-    ["3ª Edição — Jamalia Cup", "Individual", "Campeão: Japa, na final contra Neo · Placar da final PENDENTE"],
-    ["6ª Edição — Jamalia Cup de Duplas", "Duplas", "Campeões PENDENTE · Placar PENDENTE"]
-  ];
-  const R = [
-    ["Entradas", "8 entradas"],
-    ["Rodada 1", "Confrontos por sorteio · 45s · melhor de 3"],
-    ["Rodada 2", "Confrontos por campanha · 45s · melhor de 3"],
-    ["Sistema suíço", "2-0 vai direto à semi · 1-1 vai à repescagem · 0-2 está fora"],
-    ["Repescagem", "Mata-mata · bate e volta · melhor de 3"],
-    ["Semifinal e final", "Melhor de 5: caixa de objetos, round temático, easy mode, hard mode e acapella"],
-    ["Trios", "Bate e volta X1"]
-  ];
-  main.innerHTML = `<h2>Edições</h2><div class="grid" style="margin-bottom:60px">${C.map(c => card(c[0], `<p class="lbl">Formato: ${c[1]}</p><p>${pend(c[2])}</p>`)).join('')}</div>
-  <h2>Regulamento</h2><div class="rules">${R.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('')}</div>`;
+function seletor() {
+  const box = $('mes'); if (!box) return;
+  box.innerHTML = MESES.map(m => `<button class="${m === mes ? 'on' : ''} ${dadosPorMes[m] ? 'has' : ''}" data-m="${m}" aria-pressed="${m === mes}">${NOMES[+m.slice(5) - 1].slice(0, 3).toUpperCase()} 27</button>`).join('');
+  box.onclick = e => e.target.dataset.m && setMes(e.target.dataset.m);
+  box.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
+const vazio = () => `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel"><h3>Conteúdo do mês ${P}</h3><p class="lbl">Nada registrado ainda para este mês.</p></div>`;
 
-/* ===== ACONTECIMENTOS ===== */
-if (page === 'acontecimentos') {
-  main.innerHTML = `<h2>Janeiro / 2027</h2><div class="tl">${JAN27.map(a => `<div class="panel card"><span class="tag">${a[0]}</span><p class="lbl" style="margin-top:10px">Data: <span class="pend">PENDENTE</span></p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a[1]}</h3><p>${a[2]}</p></div>`).join('')}</div>`;
-}
-
-/* ===== RIMAGRAM ===== */
-if (page === 'rimagram') {
-  let v; try { v = JSON.parse(localStorage.getItem('bdj') || 'null'); } catch (e) {}
-  v = v || { poll: [0, 0, 0], c: [] };
-  const save = () => { try { localStorage.setItem('bdj', JSON.stringify(v)); } catch (e) {} };
-  const O = ["Zebra do Tito", "Título do Japa", "Trio 03 no 3 a 1"];
-  const posts = [["Trio 03 fez história na estreia. 3 a 1 no Trio 02."], ["Japa é o primeiro campeão da Jamalia Cup."], ["Tito, 15 anos, derrubou Jotapê nos Melhores do Mês."]];
-  const render = () => {
+/* ---------- Comentários + enquete (salvos por página e mês) ---------- */
+function social(tipo, enquete) {
+  const key = `bdj:${tipo}:${mes}`;
+  let v; try { v = JSON.parse(store.get(key) || 'null'); } catch (e) {}
+  v = v || { poll: enquete ? enquete.opcoes.map(() => 0) : [], c: [] };
+  const save = () => store.set(key, JSON.stringify(v));
+  const box = document.createElement('div'); box.className = 'grid'; box.style.marginTop = '22px';
+  const draw = () => {
     const t = v.poll.reduce((a, b) => a + b, 0) || 1;
-    main.innerHTML = `<div class="grid">
-      ${posts.map(p => `<div class="panel card"><div class="vid" style="aspect-ratio:1">BDJ</div><p><b>@batalhadajamalia</b> ${p[0]}</p><p class="lbl">Foto: <span class="pend">PENDENTE</span></p></div>`).join('')}
-      <div class="panel"><h3>Enquete</h3><p class="lbl">Momento mais insano da BDJ?</p>${O.map((o, k) => `<button style="width:100%;margin-top:10px;text-align:left" data-v="${k}">${o}</button><div class="bar"><i style="width:${v.poll[k] / t * 100}%"></i></div>`).join('')}</div>
-      <div class="panel"><h3>Comentários</h3><input id="ci" placeholder="Escreva seu comentário" aria-label="Comentário"><button id="cb">Comentar</button>${v.c.map(c => `<p style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">${c}</p>`).join('') || '<p class="lbl" style="margin-top:12px">Seja o primeiro a comentar.</p>'}</div></div>`;
-    main.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { v.poll[b.dataset.v]++; save(); render(); });
-    $('cb').onclick = () => { const x = $('ci').value.trim(); if (x) { v.c.unshift(x.replace(/</g, '&lt;')); save(); render(); } };
+    box.innerHTML = (enquete ? `<div class="panel"><h3>Enquete</h3><p class="lbl">${enquete.pergunta}</p>${enquete.opcoes.map((o, k) => `<button style="width:100%;margin-top:10px;text-align:left" data-v="${k}">${o}</button><div class="bar"><i style="width:${v.poll[k] / t * 100}%"></i></div>`).join('')}</div>` : '')
+      + `<div class="panel"><h3>Comentários</h3><input placeholder="Escreva seu comentário" aria-label="Comentário"><button data-c>Comentar</button>${v.c.map(c => `<p style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px">${c}</p>`).join('') || '<p class="lbl" style="margin-top:12px">Seja o primeiro a comentar.</p>'}</div>`;
+    box.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { v.poll[b.dataset.v]++; save(); draw(); });
+    box.querySelector('[data-c]').onclick = () => { const x = box.querySelector('input').value.trim(); if (x) { v.c.unshift(esc(x)); save(); draw(); } };
   };
-  render();
+  draw(); return box;
 }
 
-/* ===== RIMATUBE ===== */
-if (page === 'rimatube') {
-  const V = ["Tito vs Jotapê — Melhores do Mês", "Final Jamalia Cup: Japa vs Neo", "Levinsk vs Grafitteh — 2ª Edição", "Final 1ª Edição: Trio 03 vs Trio 02"];
-  main.innerHTML = `<div class="grid">${V.map(t => `<div class="panel card"><div class="vid">▶</div><h3 style="font-size:18px">${t}</h3><p class="lbl">Vídeo: <span class="pend">PENDENTE</span> · Comentários: <span class="pend">PENDENTE</span></p></div>`).join('')}</div>`;
+/* ---------- Renderização por página ---------- */
+const main = $('main');
+let carrosselAuto;
+
+function render() {
+  const d = dados();
+
+  if (page === 'index') {
+    const S = d ? d.anomalias : [{ tag: nomeMes(mes), titulo: "Mês PENDENTE", texto: "Nenhuma anomalia registrada ainda para este mês.", data: null }];
+    const track = $('track'), dots = $('dots'), prog = $('prog'), stage = track.closest('.stage');
+    let i = 0;
+    track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s.tag}</span><span class="lbl">${s.ed ? pend(ED[s.ed].data) : nomeMes(mes)}</span><span class="live">● ANOMALIA</span></div><h3>${pend(s.titulo)}</h3><p>${pend(s.texto)}</p>${s.ed ? `<p style="margin-top:14px;font-size:20px">${podio(ED[s.ed])}</p>` : ''}</div></div>`).join('');
+    dots.innerHTML = S.map((_, k) => `<button class="dot" aria-label="Momento ${k + 1}" data-k="${k}"></button>`).join('');
+    const go = n => {
+      i = (n + S.length) % S.length;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.querySelectorAll('.dot').forEach((el, k) => el.classList.toggle('on', k == i));
+      $('count').textContent = `0${i + 1} / 0${S.length}`;
+      prog.style.animation = 'none'; prog.offsetWidth; prog.style.animation = '';
+      clearInterval(carrosselAuto); carrosselAuto = setInterval(() => go(i + 1), 6000);
+    };
+    $('prev').onclick = () => go(i - 1); $('next').onclick = () => go(i + 1);
+    dots.onclick = e => e.target.dataset.k && go(+e.target.dataset.k);
+    stage.onmouseenter = () => clearInterval(carrosselAuto);
+    stage.onmouseleave = () => go(i);
+    go(0);
+  }
+
+  if (page === 'acontecimentos') {
+    if (!d) { main.innerHTML = vazio(); return; }
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="tl">${d.acontecimentos.map(a => `<div class="panel card"><span class="tag">${a.tag}</span><p class="lbl" style="margin-top:10px">Data: ${pend(ED[a.ed].data)}</p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a.titulo}</h3><p>${a.texto}</p><p style="margin-top:12px">${podio(ED[a.ed])}</p></div>`).join('')}</div>`;
+  }
+
+  if (page === 'rimagram') {
+    if (!d) { main.innerHTML = vazio(); return; }
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid">${d.rimagram.posts.map(p => `<div class="panel card"><div class="vid" style="aspect-ratio:1">BDJ</div><p><b>${p.autor}</b> ${p.legenda}</p>${p.marcados.length ? `<p style="margin-top:8px">${p.marcados.map(m => `<span class="at">${m}</span>`).join(' ')}</p>` : ''}<p class="lbl" style="margin-top:8px">Foto: ${P}</p></div>`).join('')}</div>`;
+    main.appendChild(social('rimagram', d.rimagram.enquete));
+  }
+
+  if (page === 'rimatube') {
+    if (!d) { main.innerHTML = vazio(); return; }
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid">${d.rimatube.map(v => `<div class="panel card"><div class="vid">▶</div><span class="tag">${v.tag}</span><h3 style="font-size:19px;margin-top:12px">${v.titulo}</h3><p class="lbl">Vídeo: ${P}</p></div>`).join('')}</div>`;
+    main.appendChild(social('rimatube'));
+  }
+
+  if (page === 'jamaliacast') {
+    if (!d) { main.innerHTML = vazio(); return; }
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid">${d.jamaliacast.map(e => card(e.titulo,
+      `<p class="lbl">Com: ${e.com ? `<b style="color:var(--txt)">${e.com.join(', ')}</b>` : P}</p>
+       <p class="lbl">Tópicos: ${e.topicos ? '' : P}</p>${e.topicos ? `<ol class="topics">${e.topicos.map(t => `<li>${t}</li>`).join('')}</ol>` : ''}
+       <p class="lbl">Episódio: ${P}</p>`)).join('')}</div>`;
+  }
 }
 
-/* ===== JAMALIACAST ===== */
-if (page === 'jamaliacast') {
-  const J = ["Entrevista", "Resenha", "Papo de bastidor"];
-  main.innerHTML = `<div class="grid">${J.map(t => card(t, `<p class="lbl">Convidado: <span class="pend">PENDENTE</span></p><p class="lbl">Episódio: <span class="pend">PENDENTE</span></p>`)).join('')}</div>`;
+/* ---------- Páginas sem mês: Edições e Cup ---------- */
+if (page === 'edicoes' || page === 'cup') {
+  const lista = Object.values(ED).filter(e => !!e.cup === (page === 'cup'));
+  const grupos = [...new Set(lista.map(e => e.m))];
+  let html = grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(fichaEd).join('')}</div>`).join('');
+  if (page === 'cup') {
+    const R = [
+      ["Entradas", "8 entradas"],
+      ["Rodada 1", "Confrontos por sorteio · 45s · melhor de 3"],
+      ["Rodada 2", "Confrontos por campanha · 45s · melhor de 3"],
+      ["Sistema suíço", "2-0 vai direto à semi · 1-1 vai à repescagem · 0-2 está fora"],
+      ["Repescagem", "Mata-mata · bate e volta · melhor de 3"],
+      ["Semifinal e final", "Melhor de 5: caixa de objetos, round temático, easy mode (10s), hard mode (5s) e acapella"],
+      ["Trios", "Bate e volta X1"]
+    ];
+    html += `<h2>Regulamento da Cup</h2><div class="rules">${R.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('')}</div>`;
+  }
+  main.innerHTML = html;
 }
+
+/* ---------- Início ---------- */
+if (['index', 'acontecimentos', 'rimagram', 'rimatube', 'jamaliacast'].includes(page)) {
+  store.set('bdj-mes', mes);
+  seletor(); render();
+}
+linkMes();
