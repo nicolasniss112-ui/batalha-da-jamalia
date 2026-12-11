@@ -105,3 +105,13 @@ body{padding-bottom:120px}
 .dk-grid button:hover,.dk-grid button:focus-visible{background:rgba(255,30,60,.5)}
 .bloco{display:flex;align-items:center;gap:12px;margin:10px 0 24px;font-family:Unbounded,Impact,sans-serif;font-size:clamp(20px,3vw,28px)}
 .bloco::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--red),transparent)}
+
+/* ===== correção: cada anomalia ocupa exatamente 1 slide, sem invadir a vizinha ===== */
+.viewport{overflow:hidden;width:100%}
+.track{width:100%}
+.slide{flex:0 0 100%;width:100%;min-width:0;max-width:100%;grid-template-columns:auto minmax(0,1fr);overflow:hidden}
+.slide > div{min-width:0}
+.slide h3{font-size:clamp(24px,3.6vw,46px);overflow-wrap:break-word;hyphens:auto}
+.slide p{overflow-wrap:break-word}
+.big{font-size:clamp(80px,12vw,190px)}
+@media (max-width:700px){.slide{grid-template-columns:minmax(0,1fr)}.big{font-size:70px}}
