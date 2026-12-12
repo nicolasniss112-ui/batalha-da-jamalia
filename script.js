@@ -163,6 +163,13 @@ const RANKING = {
   ]
 };
 
+const RANKINGS = {
+  1: RANKING,
+  2: { temporada: 2, meses: ["Abril", "Maio", "Junho"], ano: 2027, lista: null },
+  3: { temporada: 3, meses: ["Julho", "Agosto", "Setembro"], ano: 2027, lista: null },
+  4: { temporada: 4, meses: ["Outubro", "Novembro", "Dezembro"], ano: 2027, lista: null }
+};
+
 /* ---------- Mês selecionado (URL > localStorage > mês mais recente com dados) ---------- */
 const NOMES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 const MESES = NOMES.map((_, k) => `2027-${String(k + 1).padStart(2, '0')}`);
@@ -184,25 +191,42 @@ function setMes(m) {
   history.replaceState(null, '', `${location.pathname}?mes=${m}`);
   linkMes(); seletor(); render();
 }
-function seletor() {
-  let dock = $('mesdock');
-  if (!dock) {
-    dock = document.createElement('div'); dock.id = 'mesdock'; dock.className = 'dock';
-    dock.innerHTML = `<button class="dk-arr" data-d="-1" aria-label="Mês anterior">◀</button>
-      <button class="dk-mid" aria-expanded="false" aria-label="Escolher mês"><span class="dk-k">◉ MÊS</span><span class="dk-m"></span></button>
-      <button class="dk-arr" data-d="1" aria-label="Próximo mês">▶</button><div class="dk-grid" hidden></div>`;
-    document.body.appendChild(dock);
-    const grid = dock.querySelector('.dk-grid'), mid = dock.querySelector('.dk-mid');
-    dock.onclick = e => {
+/* ---------- Botão flutuante (mês nas páginas de conteúdo, temporada no Ranking) ---------- */
+function dock(cfg) {
+  let d = $('mesdock');
+  if (!d) {
+    d = document.createElement('div'); d.id = 'mesdock'; d.className = 'dock';
+    d.innerHTML = `<button class="dk-arr" data-d="-1" aria-label="Anterior">◀</button>
+      <button class="dk-mid" aria-expanded="false" aria-label="Escolher"><span class="dk-k"></span><span class="dk-m"></span></button>
+      <button class="dk-arr" data-d="1" aria-label="Próximo">▶</button><div class="dk-grid" hidden></div>`;
+    document.body.appendChild(d);
+    const grid = d.querySelector('.dk-grid'), mid = d.querySelector('.dk-mid');
+    const fecha = () => { grid.hidden = true; mid.setAttribute('aria-expanded', 'false'); };
+    d.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.d) setMes(MESES[(MESES.indexOf(mes) + +b.dataset.d + 12) % 12]);
-      else if (b.dataset.m) { grid.hidden = true; mid.setAttribute('aria-expanded', 'false'); setMes(b.dataset.m); }
+      const c = d._cfg, it = c.itens, i = it.findIndex(x => x.v === c.atual);
+      if (b.dataset.d) c.set(it[(i + +b.dataset.d + it.length) % it.length].v);
+      else if (b.dataset.i) { fecha(); c.set(it[+b.dataset.i].v); }
       else if (b === mid) { grid.hidden = !grid.hidden; mid.setAttribute('aria-expanded', String(!grid.hidden)); }
     };
-    document.addEventListener('click', e => { if (!dock.contains(e.target)) { grid.hidden = true; mid.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('click', e => { if (!d.contains(e.target)) fecha(); });
   }
-  dock.querySelector('.dk-m').textContent = `${NOMES[+mes.slice(5) - 1].slice(0, 3).toUpperCase()} / ${mes.slice(0, 4)}`;
-  dock.querySelector('.dk-grid').innerHTML = MESES.map(m => `<button class="${m === mes ? 'on' : ''} ${dadosPorMes[m] ? 'has' : ''}" data-m="${m}" aria-pressed="${m === mes}">${NOMES[+m.slice(5) - 1].slice(0, 3).toUpperCase()}</button>`).join('');
+  d._cfg = cfg;
+  d.querySelector('.dk-k').textContent = cfg.kicker;
+  d.querySelector('.dk-m').textContent = cfg.itens.find(x => x.v === cfg.atual).label;
+  const g = d.querySelector('.dk-grid'); g.style.gridTemplateColumns = `repeat(${cfg.colunas}, 1fr)`;
+  g.innerHTML = cfg.itens.map((x, k) => `<button class="${x.v === cfg.atual ? 'on' : ''} ${x.has ? 'has' : ''}" data-i="${k}" aria-pressed="${x.v === cfg.atual}">${x.curto}</button>`).join('');
+}
+function seletor() {
+  dock({ kicker: '◉ MÊS', colunas: 4, atual: mes, set: setMes,
+    itens: MESES.map(m => ({ v: m, label: `${NOMES[+m.slice(5) - 1].slice(0, 3).toUpperCase()} / ${m.slice(0, 4)}`, curto: NOMES[+m.slice(5) - 1].slice(0, 3).toUpperCase(), has: !!dadosPorMes[m] })) });
+}
+let temp = +(new URLSearchParams(location.search).get('temp') || store.get('bdj-temp') || 1);
+if (![1, 2, 3, 4].includes(temp)) temp = 1;
+function setTemp(t) { temp = t; store.set('bdj-temp', String(t)); history.replaceState(null, '', `${location.pathname}?temp=${t}`); seletorTemp(); render(); }
+function seletorTemp() {
+  dock({ kicker: '◉ TEMPORADA', colunas: 4, atual: temp, set: setTemp,
+    itens: [1, 2, 3, 4].map(t => ({ v: t, label: `${t}ª TEMPORADA`, curto: `${t}ª`, has: !!RANKINGS[t].lista })) });
 }
 const vazio = () => `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel"><h3>Conteúdo do mês ${P}</h3><p class="lbl">Nada registrado ainda para este mês.</p></div>`;
 
@@ -276,21 +300,22 @@ function render() {
   }
 
   if (page === 'ranking') {
-    const R = RANKING, medalha = ['🥇', '🥈', '🥉'];
+    const R = RANKINGS[temp], medalha = ['🥇', '🥈', '🥉'];
     const ficha = (r, top) => `<div class="panel card" style="${top ? 'border-color:var(--red)' : ''}">
       <span class="big" style="font-size:${top ? 54 : 40}px">${medalha[r.pos - 1] || String(r.pos).padStart(2, '0') + 'º'}</span>
       <h3 style="font-size:${top ? 24 : 20}px;margin:8px 0;color:var(--red)">${r.pos}º · ${r.nome}</h3>
       <p><b>${r.pontos} PONTOS</b>${r.desempate ? ` <span class="lbl">(${r.desempate})</span>` : ''}</p>
       <ul class="rkl">${r.detalhe.map(d => `<li>${d}</li>`).join('')}</ul></div>`;
+    const pts = RANKING.pontuacao;
     main.innerHTML = `<h2 class="mestit">${R.temporada}ª Temporada · Ranking oficial</h2>
-      <p class="lbl" style="margin-bottom:6px">${R.meses.join(', ')} / ${R.ano} (${R.periodo}) · Centro de Barueri — Domingos</p>
+      <p class="lbl" style="margin-bottom:6px">${R.meses.join(', ')} / ${R.ano}${R.periodo ? ` (${R.periodo})` : ''} · Centro de Barueri — Domingos</p>
       <p class="lbl" style="margin-bottom:26px">Apresentação: ${STAFF.apresentacao} · DJ / Beats: ${STAFF.dj} · Organização: ${STAFF.organizacao}</p>
       <div class="bloco">⚙️ Sistema de pontuação</div>
-      <div class="rules" style="margin-bottom:12px">${R.pontuacao.map(p => card(p[0], `<p style="color:var(--red);font-size:22px;font-weight:600">${p[1]}</p>`)).join('')}</div>
-      <p class="lbl" style="margin-bottom:50px">${R.obs}</p>
-      <div class="bloco">👑 Pódio</div><div class="grid" style="margin-bottom:50px">${R.lista.slice(0, 3).map(r => ficha(r, true)).join('')}</div>
+      <div class="rules" style="margin-bottom:12px">${pts.map(p => card(p[0], `<p style="color:var(--red);font-size:22px;font-weight:600">${p[1]}</p>`)).join('')}</div>
+      <p class="lbl" style="margin-bottom:50px">${RANKING.obs}</p>
+      ${R.lista ? `<div class="bloco">👑 Pódio</div><div class="grid" style="margin-bottom:50px">${R.lista.slice(0, 3).map(r => ficha(r, true)).join('')}</div>
       <div class="bloco">📊 Classificação geral · Top ${R.lista.length}</div>
-      <div class="grid">${R.lista.slice(3).map(r => ficha(r, false)).join('')}</div>`;
+      <div class="grid">${R.lista.slice(3).map(r => ficha(r, false)).join('')}</div>` : `<div class="panel"><h3>Ranking da ${R.temporada}ª Temporada ${P}</h3><p class="lbl">Esta temporada ainda não aconteceu ou não foi cadastrada.</p></div>`}`;
   }
 
   if (page === 'acontecimentos') {
@@ -316,7 +341,7 @@ function render() {
 /* ---------- Início ---------- */
 {
   store.set('bdj-mes-v2', mes);
-  if (page !== 'ranking') seletor();
+  if (page === 'ranking') seletorTemp(); else seletor();
   render();
 }
 linkMes();
