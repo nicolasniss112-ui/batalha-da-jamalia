@@ -153,3 +153,9 @@ button{font-size:15px;padding:9px 16px}
 .chave summary{cursor:pointer;color:var(--red);font-weight:600}
 .chave h4{font-family:Unbounded,sans-serif;font-size:15px;margin:16px 0 6px}
 .chave ul{margin:0 0 0 18px;display:grid;gap:4px;font-size:15px;color:var(--mute)}
+
+/* ===== cards de edição mais limpos ===== */
+.tag{display:inline-block;max-width:100%;line-height:1.35;border-radius:8px;margin:0 6px 6px 0}
+.meta2{margin-top:10px;font-size:15px}
+.chave summary{list-style:none}.chave summary::-webkit-details-marker{display:none}
+.chave summary::before{content:"▸ "}.chave[open] summary::before{content:"▾ "}
