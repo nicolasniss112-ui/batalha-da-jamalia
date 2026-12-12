@@ -55,7 +55,10 @@ const ED = {
         chave: [["1ª rodada", ["Dopre 1 × 2 Xamuel", "Hellbala 1 × 2 Vitu", "Noventa 2 × 1 Barreto", "Killua 0 × 2 WL", "Billy 2 × 1 Naia", "Brennuz 1 × 2 Salvador da Rima", "Araps 2 × 0 Magrão", "Negrote 2 × 0 Clara Lima"]],
                 ["2ª rodada (quartas de final)", ["Xamuel 2 × 1 Vitu", "Noventa 2 × 1 WL", "Billy 0 × 2 Salvador da Rima", "Araps 2 × 1 Negrote"]],
                 ["Semifinais", ["Xamuel 2 × 0 Noventa", "Salvador da Rima 2 × 1 Araps"]],
-                ["Grande final", ["Xamuel 1 × 2 Salvador da Rima — Salvador da Rima campeão"]]] }
+                ["Grande final", ["Xamuel 1 × 2 Salvador da Rima — Salvador da Rima campeão"]]] },
+  14: { m: "2027-03", nome: "Melhores do Mês — Março (nº da edição PENDENTE)", formato: "Melhores do Mês", data: null,
+        campeao: "Barreto MC", vice: "Big Mike", placar: "2 a 1", regras: "Fase de grupos → semifinal → final · demais regras PENDENTE",
+        chave: [["Semifinais", ["Levinsk 0 × 2 Big Mike"]], ["Grande final", ["Big Mike 1 × 2 Barreto MC — Barreto MC campeão (virada)"]]] }
 };
 /* Padrões da BDJ: local, apresentação, DJ e organização são sempre os mesmos.
    Data: se não for informada, vira o domingo seguinte à edição anterior (calendário de 2027). */
@@ -115,21 +118,18 @@ const FEV27 = [
 ];
 
 const MAR27 = [
-  { ed: 10, tag: "10ª Edição · Trios", titulo: "Trio 05 leva a 10ª Edição",
-    texto: "O Trio 05 (Jotapê, Okai e Blackoutt) foi campeão da 10ª Edição, de trios, vencendo o Trio 03 (Big Mike, Devilzinha e Barreto) por 3 a 2 na final. No caminho, passou pelo Trio 08 (Ravena, Naia e Sofia) por 3 a 0 e virou o Trio 07 (Xamuel, Levinsk e Clara Lima) por 3 a 2 na semifinal." },
-  { ed: 11, tag: "11ª Edição · Venenosas", titulo: "Levinsk campeã da Venenosas no 45s",
-    texto: "Com 16 MCs, Levinsk foi campeã da 11ª Edição, vencendo Naia por 2 a 1 na final. Levinsk passou por Duda, Sol na Voz e Maria, todas por 2 a 0." },
-  { ed: 12, tag: "12ª Edição · Jamalia Cup", titulo: "Vitu campeão da Jamalia Cup",
-    texto: "Na 3ª edição da Cup, com 8 MCs, Vitu foi campeão vencendo Levinsk por 3 a 0 na final. Vitu eliminou Prado por 3 a 1 na semifinal, e Levinsk passou por Baueb por 3 a 0." },
-  { ed: 13, tag: "13ª Edição · Acapella", titulo: "Salvador da Rima campeão no Acapella Bate e Volta",
-    texto: "Com 16 MCs em acapella bate e volta, Salvador da Rima foi campeão vencendo Xamuel por 2 a 1 na final." }
+  { ed: 10, tag: "10ª Edição · Trios", titulo: "Jotapê encosta com os under e amassa o trio do Bigão na final",
+    texto: "Jotapê chega com a tropa under (Okai e Blackoutt — Trio 05), passa por Ravena, Naia e Sofia (3x0), vira um duelo duro contra Xamuel, Levinsk e Clara Lima na semifinal (3x2) e amassa o trio do Bigão (Big Mike, Devilzinha e Barreto — Trio 03) na grande final." },
+  { ed: 11, tag: "11ª Edição · Venenosas (45s)", titulo: "Levinsk \"rei das minas\"? Amassa na Venenosas",
+    texto: "Levinsk atropela na chave feminina (2x0 em Duda, 2x0 em Sol na Voz nas quartas e 2x0 em Maria na semifinal) e abre o debate se virou o \"rei das minas\" na edição Venenosas." },
+  { ed: 12, tag: "12ª Edição · Jamalia Cup", titulo: "Levinsk mais uma final, mas dessa vez o rei da métrica levou",
+    texto: "Levinsk chega a mais uma decisão, só que esbarra no \"rei da métrica\" e fica sem o título dessa vez." },
+  { ed: 14, tag: "Melhores do Mês · Março", titulo: "Jotapê cai na fase de grupos e Levinsk passa na frente nos Melhores do Mês",
+    texto: "Na edição dos Melhores do Mês de março, Jotapê não passa da fase de grupos, enquanto Levinsk avança à frente na disputa e chega à semifinal (caindo por 2x0 para Big Mike)." },
+  { ed: 14, tag: "Melhores do Mês · Março", titulo: "Big Mike (\"o GOAT do freestyle\") faz final digna, mas perde para o girassol — Barreto MC",
+    texto: "Big Mike faz uma final de respeito, mas quem leva a melhor e ergue o caneco é o girassol Barreto MC (virada por 2x1 na decisão)." }
 ];
-const ANOM_MAR = [
-  { ed: 10, tag: "10ª Edição · Trios", titulo: "JOTAPÊ, OKAI E BLACKOUTT LEVAM OS TRIOS", texto: MAR27[0].texto },
-  { ed: 11, tag: "11ª Edição · Venenosas", titulo: "LEVINSK LEVA A VENENOSAS NO 45S", texto: MAR27[1].texto },
-  { ed: 12, tag: "12ª Edição · Jamalia Cup", titulo: "VITU CAMPEÃO DA JAMALIA CUP E VENCE LEVINSK POR 3 A 0", texto: MAR27[2].texto, link: ["cup.html", "Ver regulamento da Cup"] },
-  { ed: 13, tag: "13ª Edição · Acapella", titulo: "SALVADOR DA RIMA CAMPEÃO NO ACAPELLA", texto: MAR27[3].texto }
-];
+const ANOM_MAR = MAR27.map(a => ({ ...a, titulo: a.titulo.toUpperCase(), ...(a.ed === 12 ? { link: ["cup.html", "Ver regulamento da Cup"] } : {}) }));
 
 /* ---------- Anomalias (carrossel da Home) ---------- */
 const textoDe = (lista, ed) => lista.find(a => a.ed === ed).texto;
@@ -195,15 +195,17 @@ const dadosPorMes = {
         { autor: "@batalhadajamalia", legenda: "10ª Edição, Trios: Trio 05 (Jotapê, Okai e Blackoutt) campeão sobre o Trio 03 (Big Mike, Devilzinha e Barreto), por 3 a 2.", marcados: [] },
         { autor: "@batalhadajamalia", legenda: "11ª Edição, Venenosas no 45s: Levinsk campeã, Naia vice.", marcados: [] },
         { autor: "@batalhadajamalia", legenda: "12ª Edição, Jamalia Cup: Vitu campeão sobre Levinsk, por 3 a 0.", marcados: [] },
-        { autor: "@batalhadajamalia", legenda: "13ª Edição, Acapella Bate e Volta: Salvador da Rima campeão sobre Xamuel, por 2 a 1.", marcados: [] }
+        { autor: "@batalhadajamalia", legenda: "13ª Edição, Acapella Bate e Volta: Salvador da Rima campeão sobre Xamuel, por 2 a 1.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "Melhores do Mês de março: Barreto MC campeão sobre Big Mike, por 2 a 1.", marcados: [] }
       ],
-      enquete: { pergunta: "Destaque de março?", opcoes: ["Trio 05 nos trios", "Levinsk nas Venenosas", "Vitu na Jamalia Cup", "Salvador da Rima no Acapella"] }
+      enquete: { pergunta: "Destaque de março?", opcoes: ["Trio 05 nos trios", "Levinsk nas Venenosas", "Vitu na Jamalia Cup", "Salvador da Rima no Acapella", "Barreto MC nos Melhores do Mês"] }
     },
     rimatube: [
       { tag: "10ª Edição", titulo: "Final dos Trios: Jotapê, Okai e Blackoutt vs Big Mike, Devilzinha e Barreto" },
       { tag: "11ª Edição", titulo: "Final da Venenosas: Levinsk vs Naia" },
       { tag: "12ª Edição", titulo: "Final da Jamalia Cup: Vitu vs Levinsk" },
-      { tag: "13ª Edição", titulo: "Final do Acapella Bate e Volta: Salvador da Rima vs Xamuel" }
+      { tag: "13ª Edição", titulo: "Final do Acapella Bate e Volta: Salvador da Rima vs Xamuel" },
+      { tag: "Melhores do Mês", titulo: "Final de março: Big Mike vs Barreto MC" }
     ]
   }
 };
