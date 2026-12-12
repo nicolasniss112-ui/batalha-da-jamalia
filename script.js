@@ -60,6 +60,60 @@ const ED = {
         campeao: "Barreto MC", vice: "Big Mike", placar: "2 a 1", regras: "Fase de grupos → semifinal → final · demais regras PENDENTE",
         chave: [["Semifinais", ["Levinsk 0 × 2 Big Mike"]], ["Grande final", ["Big Mike 1 × 2 Barreto MC — Barreto MC campeão (virada)"]]] }
 };
+/* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
+const DET = {
+  1: { elenco: ["Trio 01: Big Mike, Ike e Valle", "Trio 02: Jotapê, Duda e Tito", "Trio 03: Barreto, Devilzinha e Neo", "Trio 04: Gomes, BMO e Jeffe", "Trio 05: Dudu, Noventa e Kant", "Trio 06: Mano Ayron, Baueb e Bonfim", "Trio 07: Tavin, Apollo e Thiago", "Trio 08: Sid, Levinsk e WL"],
+       chave: [["Quartas de final", ["Trio 05 0 × 3 Trio 02", "Trio 07 3 × 2 Trio 01", "Trio 04 2 × 3 Trio 08", "Trio 03 3 × 1 Trio 06"]],
+               ["Semifinais", ["Trio 08 1 × 3 Trio 02", "Trio 03 3 × 2 Trio 07"]],
+               ["Grande final", ["Trio 02 1 × 3 Trio 03 — Trio 03 campeão"]]] },
+  2: { chave: [["Oitavas de final", ["KLJR 2 × 1 Maria", "Gomes 2 × 0 Sofia", "Jeffe 2 × 1 MDG", "Levinsk 2 × 1 Araps", "Devilzinha 2 × 0 EZ", "Japa 2 × 0 Bonfim", "Negrote 0 × 2 Mano Ayron", "Grafitteh 2 × 1 Dehat"]],
+               ["Quartas de final", ["Mano Ayron 2 × 1 Jeffe", "Levinsk 2 × 1 Japa", "Gomes 0 × 2 Devilzinha", "Grafitteh 2 × 1 KLJR"]],
+               ["Semifinais", ["Devilzinha 1 × 2 Grafitteh", "Mano Ayron 1 × 2 Levinsk"]],
+               ["Grande final", ["Grafitteh 0 × 2 Levinsk — Levinsk campeão"]]] },
+  3: { elenco: ["Devilzinha", "Japa", "Levinsk", "Neo", "Grafitteh", "Mano Ayron", "Prado", "Bask"],
+       regras: "Suíço (1ª e 2ª rodadas) → repescagem (1-1) → semifinal e final · melhor de 3 (2x0 elimina) até a repescagem · melhor de 5 (3x0 elimina) na semi e final · 45s nas rodadas · repescagem bate e volta · semis e finais: caixa de objetos, round temático, easy mode (10s), hard mode (5s) e acapella · julgamento e desempate PENDENTE",
+       chave: [["1ª rodada (45s · melhor de 3)", ["Levinsk 2 × 1 Grafitteh", "Devilzinha 1 × 2 Bask", "Japa 1 × 2 Mano Ayron", "Neo 2 × 1 Prado"]],
+               ["2ª rodada (45s · melhor de 3)", ["Levinsk 0 × 2 Mano Ayron — Mano Ayron 2-0 vai à semi, Levinsk 1-1 à repescagem", "Bask 1 × 2 Neo — Neo 2-0 vai à semi, Bask 1-1 à repescagem", "Grafitteh 2 × 0 Devilzinha — Grafitteh 1-1 à repescagem, Devilzinha 0-2 eliminado", "Japa 2 × 1 Prado — Japa 1-1 à repescagem, Prado 0-2 eliminado"]],
+               ["Repescagem (1-1 · bate e volta · melhor de 3)", ["Levinsk 2 × 1 Bask — Levinsk à semi", "Grafitteh 0 × 2 Japa — Japa à semi"]],
+               ["Semifinais (melhor de 5)", ["Mano Ayron 1 × 3 Japa", "Neo 3 × 0 Levinsk"]],
+               ["Grande final (melhor de 5)", ["Japa 3 × 2 Neo — Japa campeão"]]] },
+  4: { formato: "16 MCs · somente mulheres e pessoas trans",
+       chave: [["Oitavas de final", ["Laura 0 × 2 Kaemy", "Sofia 2 × 0 Alana", "Maria 2 × 0 Poeta Gabriela", "Ravena 1 × 2 Winnit", "Valle 1 × 2 Lili", "Duda 1 × 2 Ray", "Levinsk 1 × 2 Ranny", "Clara Lima 2 × 0 Gabiz"]],
+               ["Quartas de final", ["Sofia 2 × 1 Ranny", "Kaemy 1 × 2 Lili", "Clara Lima 2 × 0 Ray", "Maria 1 × 2 Winnit"]],
+               ["Semifinais", ["Clara Lima 1 × 2 Lili", "Sofia 0 × 2 Winnit"]],
+               ["Grande final", ["Lili 1 × 2 Winnit — Winnit campeã"]]] },
+  5: { elenco: ["Barreto", "Devilzinha", "Neo", "Levinsk", "Japa", "Winnit", "Jotape", "Duda", "Tito", "Grafitteh", "Lili"],
+       regras: "Pontos corridos (2 rodadas: 4 X1 + 1 triplo por rodada) → desempate do 4º lugar → semifinal (Top 4) → grande final · X1: 2x0 = +3 pts, 2x1 = +2, 1x2 = +1, 0x2 = 0 · triplo: 1º = +3, 2º = +1, 3º = 0",
+       chave: [["1ª rodada · X1", ["Jotape 2 × 0 Lili (+3 / 0)", "Barreto 2 × 1 Japa (+2 / +1)", "Levinsk 2 × 0 Duda (+3 / 0)", "Tito 2 × 0 Winnit (+3 / 0)"]],
+               ["1ª rodada · triplo", ["Devilzinha 2 × 0 Neo · Neo 2 × 1 Grafitteh · Grafitteh 1 × 2 Devilzinha", "1º Devilzinha (+3) · 2º Neo (+1) · 3º Grafitteh (0)"]],
+               ["2ª rodada · X1", ["Jotape 2 × 0 Levinsk (+3 / 0)", "Tito 2 × 0 Devilzinha (+3 / 0)", "Barreto 2 × 1 Neo (+2 / +1)", "Japa 2 × 1 Grafitteh (+2 / +1)"]],
+               ["2ª rodada · triplo", ["Lili 2 × 1 Winnit · Duda 1 × 2 Lili · Winnit 2 × 0 Duda", "1º Lili (+3) · 2º Winnit (+1) · 3º Duda (0)"]],
+               ["Desempate da 4ª vaga", ["Empatados com 3 pts: Levinsk, Devilzinha, Japa e Lili", "Levinsk vence por 2 × 0 e fecha o Top 4"]],
+               ["Semifinais (Top 4)", ["Jotape 2 × 1 Levinsk (1º × 4º)", "Tito 2 × 1 Barreto (2º × 3º)"]],
+               ["Grande final", ["Jotape 1 × 2 Tito — Tito campeão"]]] },
+  6: { chave: [["1ª rodada (suíço · melhor de 3)", ["Big Mike e Youngui 1 × 2 Jotape e Tito", "Apollo e Dudu 2 × 1 Mano Ayron e Thiago", "César e Sid 0 × 2 Gomes e Levinsk", "Prado e Salvador da Rima 2 × 0 Valle e Ike"]],
+               ["2ª rodada (suíço · melhor de 3)", ["Jotape e Tito 2 × 0 Apollo e Dudu — Jotape e Tito 2-0 vão à semi, Apollo e Dudu 1-1 à repescagem", "Gomes e Levinsk 1 × 2 Prado e Salvador da Rima — Prado e Salvador 2-0 vão à semi, Gomes e Levinsk 1-1 à repescagem", "Big Mike e Youngui 2 × 0 Mano Ayron e Thiago — Big Mike e Youngui 1-1 à repescagem, Mano Ayron e Thiago eliminados", "César e Sid 2 × 1 Valle e Ike — César e Sid 1-1 à repescagem, Valle e Ike eliminados"]],
+               ["Repescagem (1-1 · bate e volta · melhor de 3)", ["Apollo e Dudu 2 × 0 César e Sid — Apollo e Dudu à semi", "Gomes e Levinsk 0 × 2 Big Mike e Youngui — Big Mike e Youngui à semi"]],
+               ["Semifinais (melhor de 5)", ["Jotape e Tito 2 × 3 Big Mike e Youngui", "Prado e Salvador da Rima 3 × 0 Apollo e Dudu"]],
+               ["Grande final (melhor de 5)", ["Big Mike e Youngui 3 × 1 Prado e Salvador da Rima — Big Mike e Youngui campeões"]]] },
+  7: { elenco: ["Dupla 01: Winnit e Levinsk", "Dupla 02: Xamuel e Devilzinha", "Dupla 03: Youngui e Valle", "Dupla 04: Lecroy e Ray", "Dupla 05: Monarka e Poeta Gabriela", "Dupla 06: Prado e Kaemy", "Dupla 07: Big Mike e Luh do Click", "Dupla 08: Ravena e Negrote"],
+       chave: [["Quartas de final", ["Xamuel e Devilzinha 2 × 0 Lecroy e Ray", "Winnit e Levinsk 0 × 2 Ravena e Negrote", "Monarka e Poeta Gabriela 0 × 2 Big Mike e Luh do Click", "Youngui e Valle 1 × 2 Prado e Kaemy"]],
+               ["Semifinais", ["Xamuel e Devilzinha 2 × 1 Ravena e Negrote", "Big Mike e Luh do Click 2 × 1 Prado e Kaemy"]],
+               ["Grande final", ["Xamuel e Devilzinha 1 × 2 Big Mike e Luh do Click — Big Mike e Luh do Click campeões"]]] },
+  8: { formato: "Individual (16 MCs) · bate e volta temático", vice: "Xamuel", placar: "2 a 0",
+       elenco: ["Glaubin", "Okai", "Levinsk", "Bonfim", "Baueb", "Luh do Click", "Mano Ayron", "Maria", "Lili", "Ravena", "Xamuel", "BTC", "PH Original", "Snormax", "Jounin", "Havel"],
+       chave: [["1ª rodada", ["Glaubin 0 × 2 Xamuel", "Okai 2 × 1 Ravena", "Levinsk 2 × 1 Snormax", "Bonfim 2 × 0 BTC", "Baueb 2 × 0 PH Original", "Luh do Click 2 × 0 Jounin", "Mano Ayron 2 × 0 Havel", "Maria 1 × 2 Lili"]],
+               ["Quartas de final", ["Xamuel 2 × 0 Okai", "Levinsk 2 × 0 Bonfim", "Baueb 2 × 1 Luh do Click", "Mano Ayron 2 × 0 Lili"]],
+               ["Semifinais", ["Xamuel 2 × 1 Levinsk", "Baueb 1 × 2 Mano Ayron"]],
+               ["Grande final", ["Xamuel 0 × 2 Mano Ayron — Mano Ayron campeão"]]] },
+  9: { formato: "Individual (8 MCs) · mata-mata direto", vice: "Devilzinha", placar: "2 a 0", regras: "Mata-mata direto: quartas de final → semifinal → grande final",
+       elenco: ["Big Mike", "Youngui", "Prado", "Salvador da Rima", "Luh do Click", "Xamuel", "Devilzinha", "Mano Ayron"],
+       chave: [["Quartas de final", ["Prado 2 × 0 Salvador da Rima", "Big Mike vs Youngui — placar PENDENTE (Big Mike avança)", "Xamuel vs Luh do Click — placar PENDENTE (Xamuel avança)", "Devilzinha vs Mano Ayron — placar PENDENTE (Devilzinha avança)"]],
+               ["Semifinais", ["Prado 2 × 1 Big Mike", "Devilzinha 2 × 1 Xamuel"]],
+               ["Grande final", ["Prado 2 × 0 Devilzinha — Prado campeão"]]] }
+};
+Object.keys(DET).forEach(k => Object.assign(ED[k], DET[k]));
+
 /* Padrões da BDJ: local, apresentação, DJ e organização são sempre os mesmos.
    Data: se não for informada, vira o domingo seguinte à edição anterior (calendário de 2027). */
 const BDJ_LOCAL = "Centro de Barueri — Domingo";
@@ -82,7 +136,7 @@ function fichaEd(e) {
   const linha = (rot, val) => `<p class="lbl" style="margin-top:6px">${rot}: <span style="color:var(--txt)">${pend(val)}</span></p>`;
   const chave = e.chave ? `<details class="chave"><summary>Ver elenco e chaveamento completo</summary>
     ${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
-    ${e.chave.map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${l}</li>`).join('')}</ul>`).join('')}</details>` : '';
+    ${e.chave.map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}</details>` : '';
   return card(e.nome, `<span class="tag">${e.formato}</span>
     <p style="margin-top:14px">🏆 ${e.fem ? 'Campeã' : 'Campeão'}: <b>${e.campeao}</b></p>
     <p>${e.vice ? `🥈 ${e.fem ? 'Vice-campeã' : 'Vice'}: ${e.vice}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
