@@ -58,7 +58,17 @@ const ED = {
                 ["Grande final", ["Xamuel 1 × 2 Salvador da Rima — Salvador da Rima campeão"]]] },
   14: { m: "2027-03", nome: "Melhores do Mês — Março (nº da edição PENDENTE)", formato: "Melhores do Mês", data: null,
         campeao: "Barreto MC", vice: "Big Mike", placar: "2 a 1", regras: "Fase de grupos → semifinal → final · demais regras PENDENTE",
-        chave: [["Semifinais", ["Levinsk 0 × 2 Big Mike"]], ["Grande final", ["Big Mike 1 × 2 Barreto MC — Barreto MC campeão (virada)"]]] }
+        chave: [["Semifinais", ["Levinsk 0 × 2 Big Mike"]], ["Grande final", ["Big Mike 1 × 2 Barreto MC — Barreto MC campeão (virada)"]]] },
+  15: { m: "2027-04", copa: true, nome: "Copa Under", temporada: "2ª Temporada · duração de 1 mês (abril)", formato: "32 MCs · 2 grupos de 16",
+        periodo: "04/04/27 a 25/04/27", data: "25/04/27", campeao: "PENDENTE", vice: "PENDENTE",
+        cronograma: [
+          { data: "04/04/27", titulo: "Classificatória — Grupo 1", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s" },
+          { data: "11/04/27", titulo: "Classificatória — Grupo 2", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s" },
+          { data: "18/04/27", titulo: "Dia dos Eliminados", texto: "Todos os eliminados rimam.", regra: "Rounds temáticos e caixa de objetos" },
+          { data: "25/04/27", titulo: "Grande Final da Copa Under", texto: "8 MCs: 1ª fase, semifinais e final.", regra: "Bate e volta" }
+        ],
+        regulamento: [["Classificatórias · 04/04 e 11/04", "45s"], ["Dia dos Eliminados · 18/04", "Rounds temáticos e caixa de objetos"], ["Grande Final · 25/04", "Bate e volta"]],
+        grupos: ["Grupo 1 (04/04 — 16 MCs)", "Grupo 2 (11/04 — 16 MCs)"] }
 };
 /* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
 const DET = {
@@ -131,10 +141,19 @@ Object.keys(ED).sort((x, y) => x - y).forEach(k => {
   anterior = e.data;
 });
 
-const podio = e => `🏆 <b>${e.campeao}</b>` + (e.vice ? ` · 🥈 Vice: ${e.vice}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
+const podio = e => `🏆 <b>${pend(e.campeao)}</b>` + (e.vice ? ` · 🥈 Vice: ${pend(e.vice)}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
 /* Na aba Edições, as edições Cup aparecem só como atalho (o conteúdo completo fica na aba Cup) */
 const cupNaAba = e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="cup.html?mes=${e.m}"><span class="tag">Edição Cup</span><h3>${e.nome}</h3><p>🏆 ${e.campeao}</p><span class="go" style="color:var(--red);font-weight:600;display:block;margin-top:12px">Ver na aba Cup →</span></a>`;
+function fichaCopa(e) {
+  const local = e.local.replace(/\s—\sDomingo.*/, '');
+  const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${e.staff.apresentacao} · DJ ${e.staff.dj} · organização ${e.staff.organizacao}</p>`;
+  return card(e.nome, `<div><span class="tag">${e.temporada}</span><span class="tag">${e.formato}</span></div>
+    <p style="margin-top:14px">🏆 Campeão: ${P}</p><p>🥈 Vice: ${P}</p>
+    <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}</p>
+    <details class="chave"><summary>Ver equipe e grupos</summary>${equipe}<h4>Grupos (32 MCs)</h4><ul>${e.grupos.map(g => `<li>${g}: ${P} (a definir)</li>`).join('')}</ul></details>`);
+}
 function fichaEd(e) {
+  if (e.copa) return fichaCopa(e);
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${pend(e.staff?.apresentacao)} · DJ ${pend(e.staff?.dj)} · organização ${pend(e.staff?.organizacao)}</p>`;
   const miolo = `${equipe}${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
     ${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}`;
@@ -289,9 +308,9 @@ const RANKING = {
 
 const RANKINGS = {
   1: RANKING,
-  2: { temporada: 2, meses: ["Abril", "Maio", "Junho"], ano: 2027, lista: null },
-  3: { temporada: 3, meses: ["Julho", "Agosto", "Setembro"], ano: 2027, lista: null },
-  4: { temporada: 4, meses: ["Outubro", "Novembro", "Dezembro"], ano: 2027, lista: null }
+  2: { temporada: 2, meses: ["Abril"], ano: 2027, duracao: "1 mês", lista: null },
+  3: { temporada: 3, meses: null, ano: 2027, lista: null },
+  4: { temporada: 4, meses: null, ano: 2027, lista: null }
 };
 
 /* ---------- Mês selecionado (URL > localStorage > mês mais recente com dados) ---------- */
@@ -403,9 +422,11 @@ function render() {
     const grupos = [...new Set(lista.map(e => e.m))];
     let html = lista.length ? '' : `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel" style="margin-bottom:60px"><h3>Nenhuma edição registrada ${P}</h3></div>`;
     html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(e => (page === 'edicoes' && e.cup) ? cupNaAba(e) : fichaEd(e)).join('')}</div>`).join('');
+    const copa = lista.find(e => e.copa);
+    if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma da Copa Under</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>`)).join('')}</div>`;
     if (page === 'edicoes') {
-    const rg = lista.filter(e => e.regras && !e.cup);
-    if (rg.length) html += `<h2>Regulamento</h2><div class="rules">${rg.map(e => card(`<span style="color:var(--red)">${e.nome}</span>`, `<p>${pend(e.regras)}</p>`)).join('')}</div>`;
+    const rg = lista.filter(e => (e.regras || e.regulamento) && !e.cup);
+    if (rg.length) html += `<h2>Regulamento</h2><div class="rules">${rg.map(e => e.regulamento ? e.regulamento.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('') : card(`<span style="color:var(--red)">${e.nome}</span>`, `<p>${pend(e.regras)}</p>`)).join('')}</div>`;
   }
   if (page === 'cup') {
       const R = [
@@ -444,7 +465,7 @@ function render() {
     stage.onmouseleave = () => go(i);
     go(0);
     const eds = edsDoMes();
-    $('resumos').innerHTML = eds.length ? eds.map(e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="${e.cup ? 'cup' : 'edicoes'}.html?mes=${mes}"><span class="tag">${pend(e.data)}</span><h3 style="margin-top:12px">${e.nome}</h3><p>${podio(e)}</p></a>`).join('') : `<div class="panel"><h3>Resumos ${P}</h3></div>`;
+    $('resumos').innerHTML = eds.length ? eds.map(e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="${e.cup ? 'cup' : 'edicoes'}.html?mes=${mes}"><span class="tag">${e.periodo || pend(e.data)}</span><h3 style="margin-top:12px">${e.nome}</h3><p>${podio(e)}</p></a>`).join('') : `<div class="panel"><h3>Resumos ${P}</h3></div>`;
   }
 
   if (page === 'ranking') {
@@ -456,7 +477,7 @@ function render() {
       <ul class="rkl">${r.detalhe.map(d => `<li>${d}</li>`).join('')}</ul></div>`;
     const pts = RANKING.pontuacao;
     main.innerHTML = `<h2 class="mestit">${R.temporada}ª Temporada · Ranking oficial</h2>
-      <p class="lbl" style="margin-bottom:6px">${R.meses.join(', ')} / ${R.ano}${R.periodo ? ` (${R.periodo})` : ''} · Centro de Barueri — Domingos</p>
+      <p class="lbl" style="margin-bottom:6px">${R.meses ? `${R.meses.join(', ')} / ${R.ano}` : `Período ${P}`}${R.duracao ? ` · duração de ${R.duracao}` : ''}${R.periodo ? ` (${R.periodo})` : ''} · Centro de Barueri — Domingos</p>
       <p class="lbl" style="margin-bottom:26px">Apresentação: ${STAFF.apresentacao} · DJ / Beats: ${STAFF.dj} · Organização: ${STAFF.organizacao}</p>
       <div class="bloco">⚙️ Sistema de pontuação</div>
       <div class="rules" style="margin-bottom:12px">${pts.map(p => card(p[0], `<p style="color:var(--red);font-size:22px;font-weight:600">${p[1]}</p>`)).join('')}</div>
