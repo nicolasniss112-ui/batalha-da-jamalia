@@ -34,7 +34,7 @@ const ED = {
         chave: [["Quartas de final", ["Trio 04 2 × 3 Trio 07", "Trio 01 0 × 3 Trio 06", "Trio 05 3 × 0 Trio 08", "Trio 02 0 × 3 Trio 03"]],
                 ["Semifinais", ["Trio 07 2 × 3 Trio 05", "Trio 06 0 × 3 Trio 03"]],
                 ["Grande final", ["Trio 05 3 × 2 Trio 03 — Trio 05 campeão"]]] },
-  11: { m: "2027-03", fem: true, nome: "11ª Edição — Venenosas (45s)", formato: "Individual (16 MCs) · 45s", data: "PENDENTE", recorte: "Somente mulheres e pessoas trans",
+  11: { m: "2027-03", fem: true, nome: "11ª Edição — Venenosas (45s)", formato: "Individual (16 MCs) · 45s", data: "14/03/27", recorte: "Somente mulheres e pessoas trans",
         campeao: "Levinsk", vice: "Naia", placar: "2 a 1", regras: "Rounds, julgamento e desempate PENDENTE",
         chave: [["Oitavas de final", ["Sol na Voz 2 × 0 Medusa", "Levinsk 2 × 0 Duda", "Ray 1 × 2 Naia", "Cifrasol 0 × 2 Valle", "Maria 2 × 0 Alana", "Vick Vi 2 × 1 Gabiz", "Sofia 2 × 1 Luh do Click", "Ravena 2 × 0 Laura"]],
                 ["Quartas de final", ["Sol na Voz 0 × 2 Levinsk", "Naia 2 × 1 Valle", "Maria 2 × 0 Vick Vi", "Sofia 0 × 2 Ravena"]],
@@ -132,6 +132,8 @@ Object.keys(ED).sort((x, y) => x - y).forEach(k => {
 });
 
 const podio = e => `🏆 <b>${e.campeao}</b>` + (e.vice ? ` · 🥈 Vice: ${e.vice}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
+/* Na aba Edições, as edições Cup aparecem só como atalho (o conteúdo completo fica na aba Cup) */
+const cupNaAba = e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="cup.html?mes=${e.m}"><span class="tag">Edição Cup</span><h3>${e.nome}</h3><p>🏆 ${e.campeao}</p><span class="go" style="color:var(--red);font-weight:600;display:block;margin-top:12px">Ver na aba Cup →</span></a>`;
 function fichaEd(e) {
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${pend(e.staff?.apresentacao)} · DJ ${pend(e.staff?.dj)} · organização ${pend(e.staff?.organizacao)}</p>`;
   const miolo = `${equipe}${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
@@ -377,12 +379,12 @@ const edsDoMes = () => Object.values(ED).filter(e => e.m === mes);
 function render() {
   const d = dados();
   if (page === 'edicoes' || page === 'cup') {
-    const lista = edsDoMes().filter(e => !!e.cup === (page === 'cup'));
+    const lista = edsDoMes().filter(e => page === 'edicoes' || !!e.cup);
     const grupos = [...new Set(lista.map(e => e.m))];
     let html = lista.length ? '' : `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel" style="margin-bottom:60px"><h3>Nenhuma edição registrada ${P}</h3></div>`;
-    html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(fichaEd).join('')}</div>`).join('');
+    html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(e => (page === 'edicoes' && e.cup) ? cupNaAba(e) : fichaEd(e)).join('')}</div>`).join('');
     if (page === 'edicoes') {
-    const rg = lista.filter(e => e.regras);
+    const rg = lista.filter(e => e.regras && !e.cup);
     if (rg.length) html += `<h2>Regulamento</h2><div class="rules">${rg.map(e => card(`<span style="color:var(--red)">${e.nome}</span>`, `<p>${pend(e.regras)}</p>`)).join('')}</div>`;
   }
   if (page === 'cup') {
