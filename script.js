@@ -68,7 +68,10 @@ const ED = {
           { data: "25/04/27", titulo: "Grande Final da Copa Under", texto: "8 MCs: 1ª fase, semifinais e final.", regra: "Bate e volta" }
         ],
         regulamento: [["Classificatórias · 04/04 e 11/04", "45s"], ["Dia dos Eliminados · 18/04", "Rounds temáticos e caixa de objetos"], ["Grande Final · 25/04", "Bate e volta"]],
-        grupos: ["Grupo 1 (04/04 — 16 MCs)", "Grupo 2 (11/04 — 16 MCs)"] }
+        grupos: [
+          { nome: "Grupo 1 · 04/04 · 16 MCs", mcs: ["KLJR", "Negrote", "Araps", "Baueb", "Luh do Click", "Naia", "Devilzinha", "BTC", "Eletrobob", "Kairós", "Vick Vi", "Mano Ayron", "Saboó", "Glaubin", "Lecroy", "Blackoutt"], vagas: 0 },
+          { nome: "Grupo 2 · 11/04 · 16 MCs", mcs: ["Youngui", "Snormax", "Ravena", "Jorgin", "WL", "WM", "Bask", "Billy", "Havel", "Subene", "Hope", "Hogue", "Rico Mesquita", "Ronnin", "Ariel", "Maria"], vagas: 0 }
+        ] }
 };
 /* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
 const DET = {
@@ -150,7 +153,7 @@ function fichaCopa(e) {
   return card(e.nome, `<div><span class="tag">${e.temporada}</span><span class="tag">${e.formato}</span></div>
     <p style="margin-top:14px">🏆 Campeão: ${P}</p><p>🥈 Vice: ${P}</p>
     <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}</p>
-    <details class="chave"><summary>Ver equipe e grupos</summary>${equipe}<h4>Grupos (32 MCs)</h4><ul>${e.grupos.map(g => `<li>${g}: ${P} (a definir)</li>`).join('')}</ul></details>`);
+    <details class="chave"><summary>Ver equipe</summary>${equipe}<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p></details>`);
 }
 function fichaEd(e) {
   if (e.copa) return fichaCopa(e);
@@ -424,6 +427,10 @@ function render() {
     html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(e => (page === 'edicoes' && e.cup) ? cupNaAba(e) : fichaEd(e)).join('')}</div>`).join('');
     const copa = lista.find(e => e.copa);
     if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma da Copa Under</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>`)).join('')}</div>`;
+    if (page === 'edicoes' && copa) {
+      const def = copa.grupos.reduce((n, g) => n + g.mcs.length, 0);
+      html += `<div class="bloco">📋 Grupos · ${def}/32 MCs definidos</div><div class="grid" style="margin-bottom:60px">${copa.grupos.map(g => card(g.nome, `<div>${g.mcs.map(m => `<span class="chip">${m}</span>`).join('')}${'<span class="chip pend">A definir</span>'.repeat(g.vagas)}</div>`)).join('')}</div>`;
+    }
     if (page === 'edicoes') {
     const rg = lista.filter(e => (e.regras || e.regulamento) && !e.cup);
     if (rg.length) html += `<h2>Regulamento</h2><div class="rules">${rg.map(e => e.regulamento ? e.regulamento.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('') : card(`<span style="color:var(--red)">${e.nome}</span>`, `<p>${pend(e.regras)}</p>`)).join('')}</div>`;
