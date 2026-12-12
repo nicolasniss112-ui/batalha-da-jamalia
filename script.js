@@ -28,6 +28,23 @@ const ED = {
   8: { m: "2027-02", nome: "8ª Edição — Bate e Volta Temático", formato: "Bate e volta temático", data: null, campeao: "Mano Ayron", sobre: "Xamuel" },
   9: { m: "2027-02", nome: "9ª Edição — Melhores do Mês", formato: "Melhores do Mês", data: null, campeao: "Prado", sobre: "Devilzinha" }
 };
+/* Padrões da BDJ: local, apresentação, DJ e organização são sempre os mesmos.
+   Data: se não for informada, vira o domingo seguinte à edição anterior (calendário de 2027). */
+const BDJ_LOCAL = "Centro de Barueri — Domingo";
+const pad2 = n => String(n).padStart(2, '0');
+let anterior = null;
+Object.keys(ED).sort((x, y) => x - y).forEach(k => {
+  const e = ED[k];
+  e.local = e.local || BDJ_LOCAL;
+  e.staff = e.staff || STAFF;
+  if (!e.data && anterior) {
+    const [d, m, y] = anterior.split('/').map(Number);
+    const n = new Date(2000 + y, m - 1, d + 7);
+    e.data = `${pad2(n.getDate())}/${pad2(n.getMonth() + 1)}/${pad2(n.getFullYear() % 100)}`;
+  }
+  anterior = e.data;
+});
+
 const podio = e => `🏆 <b>${e.campeao}</b>` + (e.vice ? ` · 🥈 Vice: ${e.vice}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
 function fichaEd(e) {
   const linha = (rot, val) => `<p class="lbl" style="margin-top:6px">${rot}: <span style="color:var(--txt)">${pend(val)}</span></p>`;
