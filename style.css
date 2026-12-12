@@ -146,3 +146,4 @@ button{font-size:15px;padding:9px 16px}
 .rk th,.rk td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
 .rk th{font-family:Unbounded,sans-serif;font-size:14px;color:var(--red)}
 .rk tbody tr:hover{background:rgba(255,30,60,.12)}
+.rkl{margin:12px 0 0 18px;display:grid;gap:6px;font-size:15px;color:var(--mute)}
