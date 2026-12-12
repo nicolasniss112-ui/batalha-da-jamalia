@@ -274,9 +274,9 @@ const RANKING = {
   ],
   obs: "Em edições de duplas e trios, cada MC recebe individualmente a pontuação conquistada pelo seu time.",
   lista: [
-    { pos: 1, nome: "LEVINSK", pontos: 42, detalhe: ["Títulos (2): 2ª Edição Individual e 11ª Edição Venenosas (+14 pts)", "Vice-campeonatos (1): 12ª Edição Jamalia Cup (+5 pts)", "Semifinais vencidas (3): 2ª, 11ª e 12ª Edições (+9 pts)", "Twolalas 2x0 (7): 2ª, 5ª, 6ª, 8ª, 11ª [2x] e 12ª Edições (+14 pts)", "1ª fase perdida (1): 4ª Edição (-1 pt)"] },
-    { pos: 2, nome: "DEVILZINHA", pontos: 41, detalhe: ["Títulos (1): 1ª Edição Trios (+7 pts)", "Vice-campeonatos (3): 7ª Edição Duplas, 9ª Edição Melhores do Mês e 10ª Edição Trios (+15 pts)", "Semifinais vencidas (4): 1ª, 7ª, 9ª e 10ª Edições (+12 pts)", "Twolalas 2x0 (4): 2ª [2x], 5ª e 7ª Edições (+8 pts)", "1ª fase perdida (1): 3ª Edição Jamalia Cup (-1 pt)"] },
-    { pos: 3, nome: "XAMUEL", pontos: 36, detalhe: ["Vice-campeonatos (3): 7ª Edição Duplas, 8ª Edição Temática e 13ª Edição Acapella (+15 pts)", "Semifinais vencidas (3): 7ª, 8ª e 13ª Edições (+9 pts)", "Twolalas 2x0 (6): 7ª, 8ª [2x], 9ª e 13ª Edições (+12 pts)"] },
+    { pos: 1, nome: "LEVINSK", foto: "fotos/levinsk.jpg", pontos: 42, detalhe: ["Títulos (2): 2ª Edição Individual e 11ª Edição Venenosas (+14 pts)", "Vice-campeonatos (1): 12ª Edição Jamalia Cup (+5 pts)", "Semifinais vencidas (3): 2ª, 11ª e 12ª Edições (+9 pts)", "Twolalas 2x0 (7): 2ª, 5ª, 6ª, 8ª, 11ª [2x] e 12ª Edições (+14 pts)", "1ª fase perdida (1): 4ª Edição (-1 pt)"] },
+    { pos: 2, nome: "DEVILZINHA", foto: "fotos/devilzinha.jpg", pontos: 41, detalhe: ["Títulos (1): 1ª Edição Trios (+7 pts)", "Vice-campeonatos (3): 7ª Edição Duplas, 9ª Edição Melhores do Mês e 10ª Edição Trios (+15 pts)", "Semifinais vencidas (4): 1ª, 7ª, 9ª e 10ª Edições (+12 pts)", "Twolalas 2x0 (4): 2ª [2x], 5ª e 7ª Edições (+8 pts)", "1ª fase perdida (1): 3ª Edição Jamalia Cup (-1 pt)"] },
+    { pos: 3, nome: "XAMUEL", foto: "fotos/xamuel.jpg", pontos: 36, detalhe: ["Vice-campeonatos (3): 7ª Edição Duplas, 8ª Edição Temática e 13ª Edição Acapella (+15 pts)", "Semifinais vencidas (3): 7ª, 8ª e 13ª Edições (+9 pts)", "Twolalas 2x0 (6): 7ª, 8ª [2x], 9ª e 13ª Edições (+12 pts)"] },
     { pos: 4, nome: "BIG MIKE", pontos: 32, desempate: "Desempate: 2 títulos", detalhe: ["Títulos (2): 6ª Edição Cup Duplas e 7ª Edição Duplas (+14 pts)", "Vice-campeonatos (1): 10ª Edição Trios (+5 pts)", "Semifinais vencidas (3): 6ª, 7ª e 10ª Edições (+9 pts)", "Twolalas 2x0 (3): 6ª [2x] e 7ª Edições (+6 pts)", "1ª fase perdida (1): 1ª Edição Trios (-1 pt)"] },
     { pos: 5, nome: "JOTAPÊ", pontos: 32, desempate: "Desempate: 1 título", detalhe: ["Títulos (1): 10ª Edição Trios (+7 pts)", "Vice-campeonatos (2): 1ª Edição Trios e 5ª Edição Melhores do Mês (+10 pts)", "Semifinais vencidas (3): 1ª, 5ª e 10ª Edições (+9 pts)", "Twolalas 2x0 (3): 5ª [2x] e 6ª Edições (+6 pts)"] },
     { pos: 6, nome: "TITO", pontos: 24, detalhe: ["Títulos (1): 5ª Edição Melhores do Mês (+7 pts)", "Vice-campeonatos (1): 1ª Edição Trios (+5 pts)", "Semifinais vencidas (2): 1ª e 5ª Edições (+6 pts)", "Twolalas 2x0 (3): 5ª [2x] e 6ª Edições (+6 pts)"] },
@@ -430,7 +430,7 @@ function render() {
   if (page === 'ranking') {
     const R = RANKINGS[temp], medalha = ['🥇', '🥈', '🥉'];
     const ficha = (r, top) => `<div class="panel card" style="${top ? 'border-color:var(--red)' : ''}">
-      <span class="big" style="font-size:${top ? 54 : 40}px">${medalha[r.pos - 1] || String(r.pos).padStart(2, '0') + 'º'}</span>
+      ${r.foto ? `<div class="fwrap"><img class="fotomc" src="${r.foto}" alt="${r.nome}" loading="lazy"><span class="medal">${medalha[r.pos - 1]}</span></div>` : `<span class="big" style="font-size:${top ? 54 : 40}px">${medalha[r.pos - 1] || String(r.pos).padStart(2, '0') + 'º'}</span>`}
       <h3 style="font-size:${top ? 24 : 20}px;margin:8px 0;color:var(--red)">${r.pos}º · ${r.nome}</h3>
       <p><b>${r.pontos} PONTOS</b>${r.desempate ? ` <span class="lbl">(${r.desempate})</span>` : ''}</p>
       <ul class="rkl">${r.detalhe.map(d => `<li>${d}</li>`).join('')}</ul></div>`;
