@@ -20,13 +20,42 @@ const ED = {
   3: { m: "2027-01", cup: true, nome: "3ª Edição — Jamalia Cup (1ª edição da Cup)", formato: "Jamalia Cup · Individual", data: "17/01/27", local: "Centro de Barueri — Domingo",
        campeao: "Japa", vice: "Neo", staff: STAFF },
   4: { m: "2027-01", nome: "4ª Edição — Venenosas", formato: "Somente mulheres e pessoas trans", data: "24/01/27", local: "Centro de Barueri — Domingo",
-       campeao: "Winnit", vice: "Lili", regras: "Melhor de 3 rounds (2x0 elimina) · bate e volta em todos os rounds", staff: STAFF },
+       fem: true, campeao: "Winnit", vice: "Lili", regras: "Melhor de 3 rounds (2x0 elimina) · bate e volta em todos os rounds", staff: STAFF },
   5: { m: "2027-01", nome: "5ª Edição — Melhores do Mês", formato: "Individual (11 MCs)", data: "31/01/27", local: "Centro de Barueri — Domingo (última do mês)",
        campeao: "Tito", vice: "Jotape", regras: "Pontos corridos (2 rodadas: 4 X1 + 1 triplo por rodada) → desempate do 4º lugar → semifinal (Top 4) → grande final", staff: STAFF },
   6: { m: "2027-02", cup: true, nome: "6ª Edição — Jamalia Cup de Duplas", formato: "Jamalia Cup · Duplas", data: "07/02/27", campeao: "Big Mike e Youngui", vice: "Prado e Salvador da Rima", placar: "3x1", regras: "Campanha campeã: repescagem e virada por 3x2 na semifinal contra Jotape e Tito" },
   7: { m: "2027-02", nome: "7ª Edição — Duplas Mistas", formato: "Duplas mistas", data: "14/02/27", campeao: "Big Mike e Luh do Click", vice: "Xamuel e Devilzinha", placar: "2x1" },
   8: { m: "2027-02", nome: "8ª Edição — Bate e Volta Temático", formato: "Bate e volta temático", data: null, campeao: "Mano Ayron", sobre: "Xamuel" },
-  9: { m: "2027-02", nome: "9ª Edição — Melhores do Mês", formato: "Melhores do Mês", data: null, campeao: "Prado", sobre: "Devilzinha" }
+  9: { m: "2027-02", nome: "9ª Edição — Melhores do Mês", formato: "Melhores do Mês", data: null, campeao: "Prado", sobre: "Devilzinha" },
+  10: { m: "2027-03", nome: "10ª Edição — Trios", formato: "Trios (8 trios / 24 MCs) · 5 rounds", data: "07/03/27",
+        campeao: "Trio 05 — Jotapê, Okai e Blackoutt", vice: "Trio 03 — Big Mike, Devilzinha e Barreto", placar: "3 a 2",
+        regras: "5 rounds (3x0 elimina) · 2 primeiros rounds de trio, depois X1 · julgamento e desempate PENDENTE",
+        elenco: ["Trio 01: Ranny, Ike e HW", "Trio 02: Valle, Olhinho e Thiago", "Trio 03: Big Mike, Devilzinha e Barreto", "Trio 04: Neo, Schuler e Torvi", "Trio 05: Jotapê, Okai e Blackoutt", "Trio 06: Baueb, Fortes e Mano Ayron", "Trio 07: Xamuel, Levinsk e Clara Lima", "Trio 08: Ravena, Naia e Sofia"],
+        chave: [["Quartas de final", ["Trio 04 2 × 3 Trio 07", "Trio 01 0 × 3 Trio 06", "Trio 05 3 × 0 Trio 08", "Trio 02 0 × 3 Trio 03"]],
+                ["Semifinais", ["Trio 07 2 × 3 Trio 05", "Trio 06 0 × 3 Trio 03"]],
+                ["Grande final", ["Trio 05 3 × 2 Trio 03 — Trio 05 campeão"]]] },
+  11: { m: "2027-03", fem: true, nome: "11ª Edição — Venenosas (45s)", formato: "Individual (16 MCs) · 45s", data: "PENDENTE", recorte: "Somente mulheres e pessoas trans",
+        campeao: "Levinsk", vice: "Naia", placar: "2 a 1", regras: "Rounds, julgamento e desempate PENDENTE",
+        chave: [["Oitavas de final", ["Sol na Voz 2 × 0 Medusa", "Levinsk 2 × 0 Duda", "Ray 1 × 2 Naia", "Cifrasol 0 × 2 Valle", "Maria 2 × 0 Alana", "Vick Vi 2 × 1 Gabiz", "Sofia 2 × 1 Luh do Click", "Ravena 2 × 0 Laura"]],
+                ["Quartas de final", ["Sol na Voz 0 × 2 Levinsk", "Naia 2 × 1 Valle", "Maria 2 × 0 Vick Vi", "Sofia 0 × 2 Ravena"]],
+                ["Semifinais", ["Levinsk 2 × 0 Maria", "Naia 2 × 1 Ravena"]],
+                ["Grande final", ["Levinsk 2 × 1 Naia — Levinsk campeã"]]] },
+  12: { m: "2027-03", cup: true, nome: "12ª Edição — Jamalia Cup (3ª edição da Cup)", formato: "Jamalia Cup · Individual (8 MCs)", data: "14/03/27",
+        campeao: "Vitu", vice: "Levinsk", placar: "3 a 0",
+        regras: "Suíço (1ª e 2ª rodadas) → repescagem (1-1) → semifinal e final · melhor de 3 (2x0 elimina) até a repescagem · melhor de 5 (3x0 elimina) na semi e final · 45s nas rodadas · repescagem bate e volta · semis e finais: caixa de objetos, round temático, easy mode (10s), hard mode (5s) e acapella",
+        elenco: ["Levinsk", "Snormax", "Baueb", "Prado", "Bonfim", "Bask", "Gabiz", "Vitu"],
+        chave: [["1ª rodada (45s · melhor de 3)", ["Levinsk 2 × 0 Snormax", "Baueb 1 × 2 Prado", "Bonfim 1 × 2 Bask", "Gabiz 0 × 2 Vitu"]],
+                ["2ª rodada (45s · melhor de 3)", ["Levinsk 2 × 1 Prado — Levinsk 2-0, vai à semi", "Bask 1 × 2 Vitu — Vitu 2-0, vai à semi", "Snormax 1 × 2 Baueb — Snormax 0-2, eliminado", "Bonfim 2 × 0 Gabiz — Gabiz 0-2, eliminado"]],
+                ["Repescagem (1-1 · bate e volta · melhor de 3)", ["Prado 2 × 0 Bask — Prado à semi", "Baueb 2 × 1 Bonfim — Baueb à semi"]],
+                ["Semifinais (melhor de 5)", ["Levinsk 3 × 0 Baueb", "Vitu 3 × 1 Prado"]],
+                ["Grande final (melhor de 5)", ["Levinsk 0 × 3 Vitu — Vitu campeão"]]] },
+  13: { m: "2027-03", nome: "13ª Edição — Acapella Bate e Volta", formato: "Individual (16 MCs) · Acapella bate e volta", data: null,
+        campeao: "Salvador da Rima", vice: "Xamuel", placar: "2 a 1", regras: "Rounds, julgamento e desempate PENDENTE",
+        elenco: ["Dopre", "Xamuel", "Hellbala", "Vitu", "Noventa", "Barreto", "Killua", "WL", "Billy", "Naia", "Brennuz", "Salvador da Rima", "Araps", "Magrão", "Negrote", "Clara Lima"],
+        chave: [["1ª rodada", ["Dopre 1 × 2 Xamuel", "Hellbala 1 × 2 Vitu", "Noventa 2 × 1 Barreto", "Killua 0 × 2 WL", "Billy 2 × 1 Naia", "Brennuz 1 × 2 Salvador da Rima", "Araps 2 × 0 Magrão", "Negrote 2 × 0 Clara Lima"]],
+                ["2ª rodada (quartas de final)", ["Xamuel 2 × 1 Vitu", "Noventa 2 × 1 WL", "Billy 0 × 2 Salvador da Rima", "Araps 2 × 1 Negrote"]],
+                ["Semifinais", ["Xamuel 2 × 0 Noventa", "Salvador da Rima 2 × 1 Araps"]],
+                ["Grande final", ["Xamuel 1 × 2 Salvador da Rima — Salvador da Rima campeão"]]] }
 };
 /* Padrões da BDJ: local, apresentação, DJ e organização são sempre os mesmos.
    Data: se não for informada, vira o domingo seguinte à edição anterior (calendário de 2027). */
@@ -48,14 +77,18 @@ Object.keys(ED).sort((x, y) => x - y).forEach(k => {
 const podio = e => `🏆 <b>${e.campeao}</b>` + (e.vice ? ` · 🥈 Vice: ${e.vice}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
 function fichaEd(e) {
   const linha = (rot, val) => `<p class="lbl" style="margin-top:6px">${rot}: <span style="color:var(--txt)">${pend(val)}</span></p>`;
+  const chave = e.chave ? `<details class="chave"><summary>Ver elenco e chaveamento completo</summary>
+    ${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
+    ${e.chave.map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${l}</li>`).join('')}</ul>`).join('')}</details>` : '';
   return card(e.nome, `<span class="tag">${e.formato}</span>
-    <p style="margin-top:14px">🏆 Campeão: <b>${e.campeao}</b></p>
-    <p>${e.vice ? `🥈 Vice: ${e.vice}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
+    <p style="margin-top:14px">🏆 ${e.fem ? 'Campeã' : 'Campeão'}: <b>${e.campeao}</b></p>
+    <p>${e.vice ? `🥈 ${e.fem ? 'Vice-campeã' : 'Vice'}: ${e.vice}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
     ${e.placar ? linha('Placar da final', e.placar) : ''}
-    ${linha('Data', e.data)}${linha('Local', e.local)}
+    ${linha('Data', e.data)}${linha('Local', e.local)}${e.recorte ? linha('Recorte', e.recorte) : ''}
     ${e.regras ? linha('Regras', e.regras) : ''}
-    ${linha('Apresentação', e.staff?.apresentacao)}${linha('DJ / Beats', e.staff?.dj)}${linha('Organização', e.staff?.organizacao)}`);
+    ${linha('Apresentação', e.staff?.apresentacao)}${linha('DJ / Beats', e.staff?.dj)}${linha('Organização', e.staff?.organizacao)}${chave}`);
 }
+
 
 /* ---------- Acontecimentos de cada mês (ed = número da edição na ficha acima) ---------- */
 const JAN27 = [
@@ -79,6 +112,23 @@ const FEV27 = [
     texto: "No bate e volta temático, Mano Ayron foi campeão sobre Xamuel." },
   { ed: 9, tag: "9ª Edição · Melhores do Mês", titulo: "Prado é o Melhor do Mês",
     texto: "Prado conquistou o Melhores do Mês sobre Devilzinha." }
+];
+
+const MAR27 = [
+  { ed: 10, tag: "10ª Edição · Trios", titulo: "Trio 05 leva a 10ª Edição",
+    texto: "O Trio 05 (Jotapê, Okai e Blackoutt) foi campeão da 10ª Edição, de trios, vencendo o Trio 03 (Big Mike, Devilzinha e Barreto) por 3 a 2 na final. No caminho, passou pelo Trio 08 (Ravena, Naia e Sofia) por 3 a 0 e virou o Trio 07 (Xamuel, Levinsk e Clara Lima) por 3 a 2 na semifinal." },
+  { ed: 11, tag: "11ª Edição · Venenosas", titulo: "Levinsk campeã da Venenosas no 45s",
+    texto: "Com 16 MCs, Levinsk foi campeã da 11ª Edição, vencendo Naia por 2 a 1 na final. Levinsk passou por Duda, Sol na Voz e Maria, todas por 2 a 0." },
+  { ed: 12, tag: "12ª Edição · Jamalia Cup", titulo: "Vitu campeão da Jamalia Cup",
+    texto: "Na 3ª edição da Cup, com 8 MCs, Vitu foi campeão vencendo Levinsk por 3 a 0 na final. Vitu eliminou Prado por 3 a 1 na semifinal, e Levinsk passou por Baueb por 3 a 0." },
+  { ed: 13, tag: "13ª Edição · Acapella", titulo: "Salvador da Rima campeão no Acapella Bate e Volta",
+    texto: "Com 16 MCs em acapella bate e volta, Salvador da Rima foi campeão vencendo Xamuel por 2 a 1 na final." }
+];
+const ANOM_MAR = [
+  { ed: 10, tag: "10ª Edição · Trios", titulo: "JOTAPÊ, OKAI E BLACKOUTT LEVAM OS TRIOS", texto: MAR27[0].texto },
+  { ed: 11, tag: "11ª Edição · Venenosas", titulo: "LEVINSK LEVA A VENENOSAS NO 45S", texto: MAR27[1].texto },
+  { ed: 12, tag: "12ª Edição · Jamalia Cup", titulo: "VITU CAMPEÃO DA JAMALIA CUP E VENCE LEVINSK POR 3 A 0", texto: MAR27[2].texto, link: ["cup.html", "Ver regulamento da Cup"] },
+  { ed: 13, tag: "13ª Edição · Acapella", titulo: "SALVADOR DA RIMA CAMPEÃO NO ACAPELLA", texto: MAR27[3].texto }
 ];
 
 /* ---------- Anomalias (carrossel da Home) ---------- */
@@ -136,9 +186,27 @@ const dadosPorMes = {
       { tag: "9ª Edição", titulo: "Melhores do Mês: Prado vs Devilzinha" }
     ]
 
+  },
+  "2027-03": {
+    anomalias: ANOM_MAR,
+    acontecimentos: MAR27,
+    rimagram: {
+      posts: [
+        { autor: "@batalhadajamalia", legenda: "10ª Edição, Trios: Trio 05 (Jotapê, Okai e Blackoutt) campeão sobre o Trio 03 (Big Mike, Devilzinha e Barreto), por 3 a 2.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "11ª Edição, Venenosas no 45s: Levinsk campeã, Naia vice.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "12ª Edição, Jamalia Cup: Vitu campeão sobre Levinsk, por 3 a 0.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "13ª Edição, Acapella Bate e Volta: Salvador da Rima campeão sobre Xamuel, por 2 a 1.", marcados: [] }
+      ],
+      enquete: { pergunta: "Destaque de março?", opcoes: ["Trio 05 nos trios", "Levinsk nas Venenosas", "Vitu na Jamalia Cup", "Salvador da Rima no Acapella"] }
+    },
+    rimatube: [
+      { tag: "10ª Edição", titulo: "Final dos Trios: Jotapê, Okai e Blackoutt vs Big Mike, Devilzinha e Barreto" },
+      { tag: "11ª Edição", titulo: "Final da Venenosas: Levinsk vs Naia" },
+      { tag: "12ª Edição", titulo: "Final da Jamalia Cup: Vitu vs Levinsk" },
+      { tag: "13ª Edição", titulo: "Final do Acapella Bate e Volta: Salvador da Rima vs Xamuel" }
+    ]
   }
 };
-
 
 /* ---------- Ranking por temporada ----------
    Cada MC: { pos, nome, pontos, desempate?, detalhe: [linhas] }. Já está na ordem oficial. */
