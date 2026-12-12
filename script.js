@@ -133,17 +133,15 @@ Object.keys(ED).sort((x, y) => x - y).forEach(k => {
 
 const podio = e => `🏆 <b>${e.campeao}</b>` + (e.vice ? ` · 🥈 Vice: ${e.vice}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
 function fichaEd(e) {
-  const linha = (rot, val) => `<p class="lbl" style="margin-top:6px">${rot}: <span style="color:var(--txt)">${pend(val)}</span></p>`;
-  const chave = e.chave ? `<details class="chave"><summary>Ver elenco e chaveamento completo</summary>
-    ${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
-    ${e.chave.map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}</details>` : '';
-  return card(e.nome, `<span class="tag">${e.formato}</span>
+  const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${pend(e.staff?.apresentacao)} · DJ ${pend(e.staff?.dj)} · organização ${pend(e.staff?.organizacao)}</p>`;
+  const miolo = `${equipe}${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
+    ${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}`;
+  const local = e.local ? e.local.replace(/\s—\sDomingo.*/, '') : null;
+  return card(e.nome, `<div><span class="tag">${e.formato}</span>${e.recorte ? `<span class="tag">${e.recorte}</span>` : ''}</div>
     <p style="margin-top:14px">🏆 ${e.fem ? 'Campeã' : 'Campeão'}: <b>${e.campeao}</b></p>
     <p>${e.vice ? `🥈 ${e.fem ? 'Vice-campeã' : 'Vice'}: ${e.vice}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
-    ${e.placar ? linha('Placar da final', e.placar) : ''}
-    ${linha('Data', e.data)}${linha('Local', e.local)}${e.recorte ? linha('Recorte', e.recorte) : ''}
-    ${e.regras ? linha('Regras', e.regras) : ''}
-    ${linha('Apresentação', e.staff?.apresentacao)}${linha('DJ / Beats', e.staff?.dj)}${linha('Organização', e.staff?.organizacao)}${chave}`);
+    <p class="lbl meta2">📅 ${pend(e.data)} · 📍 ${pend(local)}${e.placar ? ` · Final ${e.placar}` : ''}</p>
+    <details class="chave"><summary>Ver equipe, elenco e chaveamento</summary>${miolo}</details>`);
 }
 
 
@@ -383,7 +381,11 @@ function render() {
     const grupos = [...new Set(lista.map(e => e.m))];
     let html = lista.length ? '' : `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel" style="margin-bottom:60px"><h3>Nenhuma edição registrada ${P}</h3></div>`;
     html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(fichaEd).join('')}</div>`).join('');
-    if (page === 'cup') {
+    if (page === 'edicoes') {
+    const rg = lista.filter(e => e.regras);
+    if (rg.length) html += `<h2>Regulamento</h2><div class="rules">${rg.map(e => card(`<span style="color:var(--red)">${e.nome}</span>`, `<p>${pend(e.regras)}</p>`)).join('')}</div>`;
+  }
+  if (page === 'cup') {
       const R = [
         ["Entradas", "8 entradas"],
         ["Rodada 1", "Confrontos por sorteio · 45s · melhor de 3"],
@@ -469,3 +471,11 @@ function render() {
   render();
 }
 linkMes();
+
+/* ---------- Acessórios flutuantes em todas as páginas ---------- */
+if (!document.querySelector('.deco')) {
+  const E = [["🎤", "3vw", "18%"], ["🎧", "5vw", "62%"], ["🔥", "8vw", "88%"], ["💿", "2vw", "40%"], ["🎙️", "4vw", "22%"], ["🏆", "6vw", "55%"], ["⚡", "3vw", "80%"], ["🎶", "8vw", "38%"]];
+  const d = document.createElement('div'); d.className = 'deco'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = E.map((x, k) => `<span style="${k % 2 ? 'right' : 'left'}:${x[1]};top:${x[2]};animation-delay:-${(k * 0.9).toFixed(1)}s">${x[0]}</span>`).join('');
+  document.body.prepend(d);
+}
