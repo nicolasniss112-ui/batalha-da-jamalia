@@ -221,6 +221,17 @@ const MAR27 = [
 ];
 const ANOM_MAR = MAR27.map(a => ({ ...a, titulo: a.titulo.toUpperCase(), ...(a.ed === 12 ? { link: ["cup.html", "Ver regulamento da Cup"] } : {}) }));
 
+const ABR27 = [
+  { ed: 15, tag: "Copa Under · Grupo 2", data: "11/04/27", semPodio: true, titulo: "Queda de peso e surpresa da BDAR",
+    texto: "Bask acaba caindo diante de Billy, uma das revelações da BDA — Batalha do Ana Rosa (BDAR) — choque de roda daqueles que muda o clima da chave." },
+  { ed: 15, tag: "Copa Under · Grupo 2 e Grande Final", data: "11/04/27 e 25/04/27", semPodio: true, titulo: "Fôlego no limite e vice nas classificatórias",
+    texto: "Youngui sentiu o cansaço contra WL, acabou eliminado por ele no duelo decisivo e ficou com o vice nas classificatórias." },
+  { ed: 15, tag: "Copa Under · Ravena", data: "11/04/27 e 25/04/27", semPodio: true, titulo: "Anomalia do 2x0 (zero 3º round)",
+    texto: "Ravena nem precisou pisar no terceiro round — a MC mais implacável da Copa Under simplesmente empilhou 2x0 e não deu respiro pros adversários." },
+  { ed: 15, tag: "Copa Under · Grande Final", titulo: "O reconhecimento de Araps",
+    texto: "Araps finalmente teve o reconhecimento que faltava — entrou na final quietinho, sem alarde, e provou que mesmo sendo under pode figurar entre os maiores do país." }
+];
+
 /* ---------- Anomalias (carrossel da Home) ---------- */
 const textoDe = (lista, ed) => lista.find(a => a.ed === ed).texto;
 const ANOM_JAN = [
@@ -296,6 +307,24 @@ const dadosPorMes = {
       { tag: "12ª Edição", titulo: "Final da Jamalia Cup: Vitu vs Levinsk" },
       { tag: "13ª Edição", titulo: "Final do Acapella Bate e Volta: Salvador da Rima vs Xamuel" },
       { tag: "Melhores do Mês", badge: "MELHORES DO MÊS", titulo: "Final de março: Big Mike vs Barreto MC" }
+    ]
+  },
+  "2027-04": {
+    anomalias: ABR27.map(a => ({ ...a, titulo: a.titulo.toUpperCase() })),
+    acontecimentos: ABR27,
+    rimagram: {
+      posts: [
+        { autor: "@batalhadajamalia", legenda: "Campeão coroado: WL posando de campeão com o troféu na mão e o cheque de 7k — registro oficial do título e da consagração no topo.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "Consolidação mesmo na queda: mesmo eliminado, Bask sai com a vaga garantida para o ano que vem na Copa Under 2 — recado claro de que o ciclo continua.", marcados: [] },
+        { autor: "@batalhadajamalia", legenda: "A queda da invencibilidade de rounds: Ravena vinha amassando geral na base do 2x0 até esbarrar em Araps na Grande Final (semifinal, 2x0) — o corte seco que mudou o roteiro da noite.", marcados: [] }
+      ],
+      enquete: { pergunta: "Destaque da Copa Under?", opcoes: ["WL campeão", "Araps na Grande Final", "Ravena nos 2x0", "Billy eliminando Bask"] }
+    },
+    rimatube: [
+      { tag: "Compilado", badge: "COMPILADO", titulo: "Compilado Ravena 2x0", desc: "3 batalhas da Ravena metendo 2x0 — os cortes mais secos, ataques diretos e duelos resolvidos sem dar chance de terceiro round." },
+      { tag: "Grupo 2", badge: "COPA UNDER", titulo: "Bask vs. Billy", desc: "Bask sendo eliminado por Billy — a ascensão da revelação da BDAR em cima de um nome forte da roda." },
+      { tag: "Copa Under", badge: "COPA UNDER", titulo: "Youngui vs. WL (2x)", desc: "Youngui sendo eliminado por WL duas vezes — o duelo repetido, o desgaste físico e a confirmação da escrita de WL sobre Youngui." },
+      { tag: "BDA 10 Anos", badge: "BDA 10 ANOS", titulo: "Final interna do trio (BDA 10 Anos)", desc: "A grande final entre membros do próprio trio na BDA 10 Anos — confronto histórico dentro da mesma família/trio valendo o topo." }
     ]
   }
 };
@@ -470,7 +499,7 @@ function render() {
     const S = d?.anomalias ? d.anomalias : [{ tag: nomeMes(mes), titulo: "Mês PENDENTE", texto: "Nenhuma anomalia registrada ainda para este mês.", data: null }];
     const track = $('track'), dots = $('dots'), prog = $('prog'), stage = track.closest('.stage');
     let i = 0;
-    track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s.tag}</span><span class="lbl">${s.ed ? pend(ED[s.ed].data) : nomeMes(mes)}</span><span class="live">● ANOMALIA</span></div><h3>${pend(s.titulo)}</h3><p>${pend(s.texto)}</p>${s.ed ? `<p style="margin-top:14px;font-size:20px">${podio(ED[s.ed])}</p>` : ''}${s.link ? `<a class="tag" style="display:inline-block;margin-top:16px;color:var(--red);text-decoration:none" href="${s.link[0]}?mes=${mes}">${s.link[1]} →</a>` : ''}</div></div>`).join('');
+    track.innerHTML = S.map((s, k) => `<div class="slide"><div class="big">0${k + 1}</div><div><div class="meta"><span class="tag">${s.tag}</span><span class="lbl">${s.ed ? pend(s.data ?? ED[s.ed].data) : nomeMes(mes)}</span><span class="live">● ANOMALIA</span></div><h3>${pend(s.titulo)}</h3><p>${pend(s.texto)}</p>${s.ed && !s.semPodio ? `<p style="margin-top:14px;font-size:20px">${podio(ED[s.ed])}</p>` : ''}${s.link ? `<a class="tag" style="display:inline-block;margin-top:16px;color:var(--red);text-decoration:none" href="${s.link[0]}?mes=${mes}">${s.link[1]} →</a>` : ''}</div></div>`).join('');
     dots.innerHTML = S.map((_, k) => `<button class="dot" aria-label="Momento ${k + 1}" data-k="${k}"></button>`).join('');
     const go = n => {
       i = (n + S.length) % S.length;
@@ -510,7 +539,7 @@ function render() {
 
   if (page === 'acontecimentos') {
     if (!d?.acontecimentos) { main.innerHTML = vazio(); return; }
-    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="bloco">📊 Resumos oficiais</div><div class="grid" style="margin-bottom:60px">${edsDoMes().map(fichaEd).join('')}</div><div class="bloco">⚡ Acontecimentos</div><div class="tl">${d.acontecimentos.map(a => `<div class="panel card"><span class="tag">${a.tag}</span><p class="lbl" style="margin-top:10px">Data: ${pend(ED[a.ed].data)}</p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a.titulo}</h3><p>${a.texto}</p><p style="margin-top:12px">${podio(ED[a.ed])}</p></div>`).join('')}</div>`;
+    main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="bloco">📊 Resumos oficiais</div><div class="grid" style="margin-bottom:60px">${edsDoMes().map(fichaEd).join('')}</div><div class="bloco">⚡ Acontecimentos</div><div class="tl">${d.acontecimentos.map(a => `<div class="panel card"><span class="tag">${a.tag}</span><p class="lbl" style="margin-top:10px">Data: ${pend(a.data ?? ED[a.ed].data)}</p><h3 style="font-size:22px;margin:6px 0;color:var(--red)">${a.titulo}</h3><p>${a.texto}</p>${a.semPodio ? '' : `<p style="margin-top:12px">${podio(ED[a.ed])}</p>`}</div>`).join('')}</div>`;
   }
 
   if (page === 'rimagram') {
@@ -529,7 +558,7 @@ function render() {
     main.innerHTML = `<h2 class="mestit">${nomeMes(mes)}</h2><div class="grid" id="vids">${d.rimatube.map(v => `<div class="panel card">
       <div class="tela wide">${v.thumb ? `<img class="cover" src="${v.thumb}" alt="">` : ''}<span class="badge">${badgeDe(v)}</span>
         ${v.video ? `<a class="play" href="${v.video}" target="_blank" rel="noopener" aria-label="Assistir">▶</a>` : `<div class="play" role="img" aria-label="Vídeo pendente">▶</div>`}</div>
-      <span class="tag">${v.tag}</span><h3 style="font-size:19px;margin-top:10px">${v.titulo}</h3>
+      <span class="tag">${v.tag}</span><h3 style="font-size:19px;margin-top:10px">${v.titulo}</h3>${v.desc ? `<p>${v.desc}</p>` : ''}
       <p class="lbl">Vídeo: ${v.video ? 'disponível' : P}</p><div class="inter"></div></div>`).join('')}</div>`;
     main.querySelectorAll('#vids .inter').forEach((el, k) => el.appendChild(interacao(`bdj:rt:${mes}:${k}`)));
   }
