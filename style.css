@@ -191,3 +191,10 @@ a.play:hover{background:var(--red)}
 .chip{display:inline-block;padding:6px 12px;margin:0 6px 8px 0;border:1px solid var(--line);border-radius:999px;background:rgba(255,30,60,.08);font-size:15px;font-weight:600}
 .chip.pend{border-color:var(--red);color:var(--red)}
 .chip.ok{border-color:var(--red);background:rgba(255,30,60,.22)}
+
+/* ===== abas por dia ===== */
+.abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0 6px}
+.abas button{display:grid;gap:2px;padding:10px 8px;text-align:center;font-family:Unbounded,sans-serif;font-size:15px}
+.abas button small{font:600 14px Barlow,sans-serif;opacity:.85}
+.abas button.on{background:var(--red);color:#fff;box-shadow:0 0 22px var(--glow)}
+.painel[hidden]{display:none}
