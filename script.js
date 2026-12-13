@@ -60,17 +60,31 @@ const ED = {
         campeao: "Barreto MC", vice: "Big Mike", placar: "2 a 1", regras: "Fase de grupos → semifinal → final · demais regras PENDENTE",
         chave: [["Semifinais", ["Levinsk 0 × 2 Big Mike"]], ["Grande final", ["Big Mike 1 × 2 Barreto MC — Barreto MC campeão (virada)"]]] },
   15: { m: "2027-04", copa: true, nome: "Copa Under", temporada: "2ª Temporada · duração de 1 mês (abril)", formato: "32 MCs · 2 grupos de 16",
-        periodo: "04/04/27 a 25/04/27", data: "25/04/27", campeao: "PENDENTE", vice: "PENDENTE",
+        periodo: "04/04/27 a 25/04/27", data: "25/04/27", campeao: "WL", vice: "Araps", placar: "2 a 0",
         cronograma: [
-          { data: "04/04/27", titulo: "Classificatória — Grupo 1", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s" },
-          { data: "11/04/27", titulo: "Classificatória — Grupo 2", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s" },
-          { data: "18/04/27", titulo: "Dia dos Eliminados", texto: "Todos os eliminados rimam.", regra: "Rounds temáticos e caixa de objetos" },
-          { data: "25/04/27", titulo: "Grande Final da Copa Under", texto: "8 MCs: 1ª fase, semifinais e final.", regra: "Bate e volta" }
+          { data: "04/04/27", titulo: "Classificatória — Grupo 1", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s", resultado: "🏆 Negrote (campeão do grupo) · 🥈 Naia (vice-campeã) · classificados: Negrote, Naia, Araps e Devilzinha" },
+          { data: "11/04/27", titulo: "Classificatória — Grupo 2", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s", resultado: "🏆 WL (campeão do grupo) · 🥈 Youngui (vice) · classificados: WL, Youngui, Ravena e Billy" },
+          { data: "18/04/27", titulo: "Dia dos Eliminados", texto: "Todos os eliminados rimam.", regra: "Rounds temáticos e caixa de objetos", resultado: "24 MCs em 12 duelos · campeão do dia: PENDENTE" },
+          { data: "25/04/27", titulo: "Grande Final da Copa Under", texto: "8 MCs: 1ª fase, semifinais e final.", regra: "Bate e volta", resultado: "🏆 WL campeão · 🥈 Araps vice · final WL 2 × 0 Araps" }
         ],
         regulamento: [["Classificatórias · 04/04 e 11/04", "45s"], ["Dia dos Eliminados · 18/04", "Rounds temáticos e caixa de objetos"], ["Grande Final · 25/04", "Bate e volta"]],
+        chave: [
+          ["04/04 · Grupo 1 — 1ª rodada (oitavas)", ["KLJR 1 × 2 Lecroy", "Negrote 2 × 1 Glaubin", "Araps 2 × 0 Saboó", "Baueb 2 × 1 Mano Ayron", "Luh do Click 2 × 1 Vick Vi", "Naia 2 × 0 Kairós", "Devilzinha 2 × 1 Eletrobob", "BTC 2 × 0 Blackoutt"]],
+          ["04/04 · Grupo 1 — Quartas de final", ["Lecroy 1 × 2 Negrote", "Araps 2 × 0 Baueb", "Luh do Click 1 × 2 Naia", "Devilzinha 2 × 0 BTC"]],
+          ["04/04 · Grupo 1 — Semifinais", ["Negrote 2 × 1 Araps", "Naia 2 × 1 Devilzinha"]],
+          ["04/04 · Grupo 1 — Final", ["Negrote 2 × 1 Naia — Negrote campeão do Grupo 1", "Classificados para a Grande Final: Negrote, Naia, Araps e Devilzinha"]],
+          ["11/04 · Grupo 2 — 1ª rodada (oitavas)", ["Youngui 2 × 0 Maria", "Snormax 1 × 2 Ariel", "Ravena 2 × 0 Ronnin", "Jorgin 1 × 2 Rico Mesquita", "WL 2 × 0 Hogue", "WM 2 × 0 Hope", "Bask 2 × 0 Subene", "Billy 2 × 0 Havel"]],
+          ["11/04 · Grupo 2 — Quartas de final", ["Youngui 2 × 0 Ariel", "Ravena 2 × 0 Rico Mesquita", "WL 2 × 1 WM", "Bask 1 × 2 Billy"]],
+          ["11/04 · Grupo 2 — Semifinais", ["Youngui 2 × 0 Ravena", "WL 2 × 0 Billy"]],
+          ["11/04 · Grupo 2 — Final", ["Youngui 1 × 2 WL — WL campeão do Grupo 2", "Classificados para a Grande Final: WL, Youngui, Ravena e Billy"]],
+          ["18/04 · Dia dos Eliminados (24 MCs · rounds temáticos e caixa de objetos)", ["KLJR 2 × 1 Maria", "Lecroy 2 × 0 Snormax", "Glaubin 2 × 1 Ronnin", "Saboó 2 × 0 Jorgin", "Baueb 2 × 1 Hogue", "Mano Ayron 2 × 0 Hope", "Luh do Click 1 × 2 Subene", "Vick Vi 2 × 0 Havel", "Kairós 0 × 2 Ariel", "Eletrobob 0 × 2 Rico Mesquita", "BTC 2 × 1 WM", "Blackoutt 0 × 2 Bask", "Campeão do dia: PENDENTE"]],
+          ["25/04 · Grande Final — 1ª fase (quartas · bate e volta)", ["Negrote 1 × 2 Youngui", "WL 2 × 0 Naia", "Araps 2 × 0 Billy", "Ravena 2 × 0 Devilzinha"]],
+          ["25/04 · Grande Final — Semifinais", ["Youngui 1 × 2 WL", "Araps 2 × 0 Ravena"]],
+          ["25/04 · Grande Final — Final", ["WL 2 × 0 Araps — WL campeão da Copa Under (2ª Temporada)"]]
+        ],
         grupos: [
-          { nome: "Grupo 1 · 04/04 · 16 MCs", mcs: ["KLJR", "Negrote", "Araps", "Baueb", "Luh do Click", "Naia", "Devilzinha", "BTC", "Eletrobob", "Kairós", "Vick Vi", "Mano Ayron", "Saboó", "Glaubin", "Lecroy", "Blackoutt"], vagas: 0 },
-          { nome: "Grupo 2 · 11/04 · 16 MCs", mcs: ["Youngui", "Snormax", "Ravena", "Jorgin", "WL", "WM", "Bask", "Billy", "Havel", "Subene", "Hope", "Hogue", "Rico Mesquita", "Ronnin", "Ariel", "Maria"], vagas: 0 }
+          { nome: "Grupo 1 · 04/04 · 16 MCs", mcs: ["KLJR", "Negrote", "Araps", "Baueb", "Luh do Click", "Naia", "Devilzinha", "BTC", "Eletrobob", "Kairós", "Vick Vi", "Mano Ayron", "Saboó", "Glaubin", "Lecroy", "Blackoutt"], vagas: 0, dest: { "Negrote": "🏆", "Naia": "🥈", "Araps": "✅", "Devilzinha": "✅" } },
+          { nome: "Grupo 2 · 11/04 · 16 MCs", mcs: ["Youngui", "Snormax", "Ravena", "Jorgin", "WL", "WM", "Bask", "Billy", "Havel", "Subene", "Hope", "Hogue", "Rico Mesquita", "Ronnin", "Ariel", "Maria"], vagas: 0, dest: { "WL": "🏆", "Youngui": "🥈", "Ravena": "✅", "Billy": "✅" } }
         ] }
 };
 /* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
@@ -151,9 +165,9 @@ function fichaCopa(e) {
   const local = e.local.replace(/\s—\sDomingo.*/, '');
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${e.staff.apresentacao} · DJ ${e.staff.dj} · organização ${e.staff.organizacao}</p>`;
   return card(e.nome, `<div><span class="tag">${e.temporada}</span><span class="tag">${e.formato}</span></div>
-    <p style="margin-top:14px">🏆 Campeão: ${P}</p><p>🥈 Vice: ${P}</p>
-    <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}</p>
-    <details class="chave"><summary>Ver equipe</summary>${equipe}<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p></details>`);
+    <p style="margin-top:14px">🏆 Campeão: <b>${pend(e.campeao)}</b></p><p>🥈 Vice: ${pend(e.vice)}</p>
+    <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}${e.placar ? ` · Final ${e.placar}` : ''}</p>
+    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}</details>`);
 }
 function fichaEd(e) {
   if (e.copa) return fichaCopa(e);
@@ -426,10 +440,10 @@ function render() {
     let html = lista.length ? '' : `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel" style="margin-bottom:60px"><h3>Nenhuma edição registrada ${P}</h3></div>`;
     html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(e => (page === 'edicoes' && e.cup) ? cupNaAba(e) : fichaEd(e)).join('')}</div>`).join('');
     const copa = lista.find(e => e.copa);
-    if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma da Copa Under</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>`)).join('')}</div>`;
+    if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma da Copa Under</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>${c.resultado ? `<p style="margin-top:10px">${pend(c.resultado)}</p>` : ''}`)).join('')}</div>`;
     if (page === 'edicoes' && copa) {
       const def = copa.grupos.reduce((n, g) => n + g.mcs.length, 0);
-      html += `<div class="bloco">📋 Grupos · ${def}/32 MCs definidos</div><div class="grid" style="margin-bottom:60px">${copa.grupos.map(g => card(g.nome, `<div>${g.mcs.map(m => `<span class="chip">${m}</span>`).join('')}${'<span class="chip pend">A definir</span>'.repeat(g.vagas)}</div>`)).join('')}</div>`;
+      html += `<div class="bloco">📋 Grupos · ${def}/32 MCs definidos</div><p class="lbl" style="margin-bottom:14px">🏆 campeão do grupo · 🥈 vice · ✅ classificado à Grande Final</p><div class="grid" style="margin-bottom:60px">${copa.grupos.map(g => card(g.nome, `<div>${g.mcs.map(m => `<span class="chip${g.dest?.[m] ? ' ok' : ''}">${m}${g.dest?.[m] ? ' ' + g.dest[m] : ''}</span>`).join('')}${'<span class="chip pend">A definir</span>'.repeat(g.vagas)}</div>`)).join('')}</div>`;
     }
     if (page === 'edicoes') {
     const rg = lista.filter(e => (e.regras || e.regulamento) && !e.cup);
