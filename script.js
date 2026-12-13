@@ -67,7 +67,7 @@ const ED = {
           { data: "18/04/27", titulo: "Dia dos Eliminados", texto: "Todos os eliminados rimam.", regra: "Rounds temáticos e caixa de objetos", resultado: "24 MCs em 12 duelos · campeão do dia: PENDENTE" },
           { data: "25/04/27", titulo: "Grande Final da Copa Under", texto: "8 MCs: 1ª fase, semifinais e final.", regra: "Bate e volta", resultado: "🏆 WL campeão · 🥈 Araps vice · final WL 2 × 0 Araps" }
         ],
-        regulamento: [["Classificatórias · 04/04 e 11/04", "45s"], ["Dia dos Eliminados · 18/04", "Rounds temáticos e caixa de objetos"], ["Grande Final · 25/04", "Bate e volta"]],
+        regulamento: [["Dia 04/04 · Classificatória Grupo 1", "Mata-mata X1 · rounds de 45s"], ["Dia 11/04 · Classificatória Grupo 2", "Mata-mata X1 · rounds de 45s"], ["Dia 18/04 · Dia dos Eliminados", "Rounds temáticos e caixa de objetos"], ["Dia 25/04 · Grande Final", "100% bate e volta (1ª fase, semifinais e final)"]],
         chave: [
           ["04/04 · Grupo 1 — 1ª rodada (oitavas)", ["KLJR 1 × 2 Lecroy", "Negrote 2 × 1 Glaubin", "Araps 2 × 0 Saboó", "Baueb 2 × 1 Mano Ayron", "Luh do Click 2 × 1 Vick Vi", "Naia 2 × 0 Kairós", "Devilzinha 2 × 1 Eletrobob", "BTC 2 × 0 Blackoutt"]],
           ["04/04 · Grupo 1 — Quartas de final", ["Lecroy 1 × 2 Negrote", "Araps 2 × 0 Baueb", "Luh do Click 1 × 2 Naia", "Devilzinha 2 × 0 BTC"]],
@@ -161,13 +161,21 @@ Object.keys(ED).sort((x, y) => x - y).forEach(k => {
 const podio = e => `🏆 <b>${pend(e.campeao)}</b>` + (e.vice ? ` · 🥈 Vice: ${pend(e.vice)}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
 /* Na aba Edições, as edições Cup aparecem só como atalho (o conteúdo completo fica na aba Cup) */
 const cupNaAba = e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="cup.html?mes=${e.m}"><span class="tag">Edição Cup</span><h3>${e.nome}</h3><p>🏆 ${e.campeao}</p><span class="go" style="color:var(--red);font-weight:600;display:block;margin-top:12px">Ver na aba Cup →</span></a>`;
+/* Chaveamento separado por dia: abas 04/04, 11/04, 18/04 e 25/04 */
+function abasDias(chave) {
+  const ROT = { "04/04": "Grupo 1", "11/04": "Grupo 2", "18/04": "Eliminados", "25/04": "Grande Final" };
+  const dias = [...new Set(chave.map(c => c[0].slice(0, 5)))];
+  if (!dias.length) return '';
+  return `<div class="abaswrap"><div class="abas">${dias.map((d, k) => `<button class="${k ? '' : 'on'}" data-dia="${d}">Dia ${d}<small>${ROT[d] || ''}</small></button>`).join('')}</div>
+    ${dias.map((d, k) => `<div class="painel" data-dia="${d}" ${k ? 'hidden' : ''}>${chave.filter(c => c[0].startsWith(d)).map(c => `<h4>${c[0].replace(/^\d\d\/\d\d · /, '')}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}</div>`).join('')}</div>`;
+}
 function fichaCopa(e) {
   const local = e.local.replace(/\s—\sDomingo.*/, '');
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${e.staff.apresentacao} · DJ ${e.staff.dj} · organização ${e.staff.organizacao}</p>`;
   return card(e.nome, `<div><span class="tag">${e.temporada}</span><span class="tag">${e.formato}</span></div>
     <p style="margin-top:14px">🏆 Campeão: <b>${pend(e.campeao)}</b></p><p>🥈 Vice: ${pend(e.vice)}</p>
     <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}${e.placar ? ` · Final ${e.placar}` : ''}</p>
-    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}</details>`);
+    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>${abasDias(e.chave || [])}</details>`);
 }
 function fichaEd(e) {
   if (e.copa) return fichaCopa(e);
@@ -605,3 +613,11 @@ if (!document.querySelector('.deco')) {
   const ft = document.querySelector('footer');
   if (ft) ft.insertAdjacentHTML('afterbegin', `<img class="ftLogo" src="${LOGO}" alt="BDJ">`);
 })();
+
+/* ---------- Abas por dia (Copa Under) ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.abas button'); if (!b) return;
+  const box = b.closest('.abaswrap');
+  box.querySelectorAll('.abas button').forEach(x => x.classList.toggle('on', x === b));
+  box.querySelectorAll('.painel').forEach(p => { p.hidden = p.dataset.dia !== b.dataset.dia; });
+});
