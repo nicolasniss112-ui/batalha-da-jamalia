@@ -86,19 +86,55 @@ const ED = {
           { nome: "Grupo 1 · 04/04 · 16 MCs", mcs: ["KLJR", "Negrote", "Araps", "Baueb", "Luh do Click", "Naia", "Devilzinha", "BTC", "Eletrobob", "Kairós", "Vick Vi", "Mano Ayron", "Saboó", "Glaubin", "Lecroy", "Blackoutt"], vagas: 0, dest: { "Negrote": "🏆", "Naia": "🥈", "Araps": "✅", "Devilzinha": "✅" } },
           { nome: "Grupo 2 · 11/04 · 16 MCs", mcs: ["Youngui", "Snormax", "Ravena", "Jorgin", "WL", "WM", "Bask", "Billy", "Havel", "Subene", "Hope", "Hogue", "Rico Mesquita", "Ronnin", "Ariel", "Maria"], vagas: 0, dest: { "WL": "🏆", "Youngui": "🥈", "Ravena": "✅", "Billy": "✅" } }
         ] },
-  16: { m: "2027-05", copa: true, nome: "Copa do Mundo de Rima (Trios)", formato: "Trios · 16 seleções (16 trios)",
-        periodo: "02/05/27 a 09/05/27", data: "09/05/27", campeao: "PENDENTE", vice: "PENDENTE",
+  16: { m: "2027-05", copa: true, fem: true, nome: "Copa do Mundo de Rima (Trios)", formato: "Trios · 16 seleções (4 grupos de 4)",
+        periodo: "02/05/27 a 09/05/27", data: "09/05/27", campeao: "África do Sul (Zuluzão, Big Mike e Bask)", vice: "Argentina (Neo, Apollo e Devilzinha)", placar: "3 a 1",
         cronograma: [
-          { data: "02/05/27", titulo: "Fase de Grupos", texto: "16 trios / 16 seleções.", regra: "Vai até 5 (3x0 elimina) · 2 primeiros rounds de trio e depois X1" },
-          { data: "09/05/27", titulo: "Mata-Mata", texto: "Fase eliminatória da Copa do Mundo de Rima.", regra: "Vai até 5 (3x0 elimina) · 2 primeiros rounds de trio e depois X1" }
+          { data: "02/05/27", titulo: "Fase de Grupos", texto: "16 trios / 16 seleções em 4 grupos de 4.", regra: "Vai até 5 (3x0 elimina) · 2 primeiros rounds de trio e depois X1", resultado: "Classificadas às quartas: Brasil, Colômbia, Argentina, Alemanha, Bósnia, França, África do Sul e Canadá" },
+          { data: "09/05/27", titulo: "Mata-Mata", texto: "Quartas de final, semifinais e final.", regra: "Vai até 5 (3x0 elimina) · 2 primeiros rounds de trio e depois X1", resultado: "🏆 África do Sul (Zuluzão, Big Mike e Bask) · 🥈 Argentina (Neo, Apollo e Devilzinha) · final 3 × 1" }
         ],
-        regulamento: [["Placar / critério", "Vai até 5 (3x0 elimina)"], ["Rounds", "2 primeiros rounds de trio e depois X1"], ["Dinâmica", "Rounds temáticos de acordo com o confronto dos países (ex.: Holanda x Japão = história dos dois países)"]] },
-  17: { m: "2027-05", nome: "Venenosas Duplas (45s)", formato: "Duplas · recorte Venenosas · 45s", data: "16/05/27",
-        campeao: "PENDENTE", vice: "PENDENTE", regras: "45s · demais detalhes de chave e julgamento PENDENTE" },
-  18: { m: "2027-05", cup: true, nome: "Jamalia Cup (maio)", formato: "Jamalia Cup · 8 entradas (individual, duplas ou trios: PENDENTE)", data: "23/05/27",
-        campeao: "PENDENTE", vice: "PENDENTE" },
-  19: { m: "2027-05", nome: "Melhores do Mês — Maio", formato: "Bate e volta · fechamento do mês", data: "30/05/27",
-        campeao: "PENDENTE", vice: "PENDENTE", regras: "Bate e volta · elenco e detalhes PENDENTE" }
+        regulamento: [["Placar / critério", "Vai até 5 (3x0 elimina)"], ["Rounds", "2 primeiros rounds de trio e depois X1"], ["Dinâmica", "Rounds temáticos de acordo com o confronto dos países (ex.: Holanda x Japão = história dos dois países)"], ["Classificação e desempate nos grupos", "PENDENTE"]],
+        selecoes: [
+          { nome: "Grupo A", times: [["🇧🇷", "Brasil", "Barreto, Durap e Magrão", "2V - 0D", "✅"], ["🇨🇴", "Colômbia", "Prado, Monarka e FLP", "1V - 1D", "✅"], ["🇯🇵", "Japão", "MT, Sid e Rico Mesquita", "1V - 1D", ""], ["🇮🇳", "Índia", "Bobby Mídia, Neto e Blink", "0V - 2D", ""]] },
+          { nome: "Grupo B", times: [["🇦🇷", "Argentina", "Neo, Apollo e Devilzinha", "2V - 0D", "🥈"], ["🇩🇪", "Alemanha", "Levinsk, Tubarão e Japa", "1V - 1D", "✅"], ["🇵🇾", "Paraguai", "Drizzy, Thiago e Jotapê", "1V - 1D", ""], ["🇨🇭", "Suíça", "Araps, Ravena e Naia", "0V - 2D", ""]] },
+          { nome: "Grupo C", times: [["🇧🇦", "Bósnia", "Ariel, Acuca e Mano Ayron", "2V - 0D", "✅"], ["🇫🇷", "França", "Tavin, BMO e Larício", "1V - 1D", "✅"], ["🇪🇨", "Equador", "Jhony, Salvador da Rima e César", "1V - 1D", ""], ["🇲🇽", "México", "MCharles, Xamuel e Noventa", "0V - 2D", ""]] },
+          { nome: "Grupo D", times: [["🇿🇦", "África do Sul", "Zuluzão, Big Mike e Bask", "2V - 0D", "🏆"], ["🇨🇦", "Canadá", "Grafitteh, Zap e Baueb", "2V - 0D", "✅"], ["🇦🇺", "Austrália", "Ike, Brennuz e Dopre", "0V - 2D", ""], ["🇺🇸", "Estados Unidos", "Tito, Dreca e Torvi", "0V - 2D", ""]] }
+        ],
+        chave: [
+          ["02/05 · Grupo A — jogos", ["Brasil 3 × 2 Japão", "Brasil 3 × 0 Colômbia", "Colômbia 3 × 0 Índia", "Japão 3 × 1 Índia"]],
+          ["02/05 · Grupo B — jogos", ["Argentina 3 × 1 Alemanha", "Argentina 3 × 2 Paraguai", "Alemanha 3 × 2 Suíça", "Paraguai 3 × 1 Suíça"]],
+          ["02/05 · Grupo C — jogos", ["Bósnia 3 × 1 Equador", "Bósnia 3 × 2 França", "França 3 × 1 México", "Equador 3 × 1 México"]],
+          ["02/05 · Grupo D — jogos", ["África do Sul 3 × 0 Estados Unidos", "África do Sul 3 × 1 Austrália", "Canadá 3 × 2 Austrália", "Canadá 3 × 0 Estados Unidos"]],
+          ["09/05 · Quartas de final", ["Brasil 3 × 1 Canadá", "Argentina 3 × 0 França", "Bósnia 2 × 3 Alemanha", "África do Sul 3 × 0 Colômbia"]],
+          ["09/05 · Semifinais", ["Brasil 1 × 3 Argentina", "Alemanha 1 × 3 África do Sul"]],
+          ["09/05 · Grande final", ["África do Sul 3 × 1 Argentina — África do Sul campeã da Copa do Mundo de Rima"]]
+        ] },
+  17: { m: "2027-05", fem: true, plural: true, nome: "14ª Edição — Venenosas Duplas (45s)", formato: "Duplas (8 duplas) · 45s", recorte: "Venenosas — Duplas", data: "16/05/27",
+        campeao: "Kaemy e Alice Gorette", vice: "Winnit e Lili", placar: "2 a 0", regras: "45s · X1 · julgamento e desempate PENDENTE",
+        elenco: ["Ariel e Punka", "Ravena e Levinsk", "Winnit e Lili", "Jade e Devilzinha", "Clara Lima e Ranny", "Kaemy e Alice Gorette", "Vick Vi e Coral", "Duda e Ray"],
+        chave: [["Quartas de final", ["Ariel e Punka 2 × 0 Ravena e Levinsk", "Winnit e Lili 2 × 0 Jade e Devilzinha", "Clara Lima e Ranny 1 × 2 Kaemy e Alice Gorette", "Vick Vi e Coral 1 × 2 Duda e Ray"]],
+                ["Semifinais", ["Ariel e Punka 1 × 2 Winnit e Lili", "Kaemy e Alice Gorette 2 × 0 Duda e Ray"]],
+                ["Grande final", ["Winnit e Lili 0 × 2 Kaemy e Alice Gorette — Kaemy e Alice Gorette campeãs"]]] },
+  18: { m: "2027-05", cup: true, nome: "15ª Edição — Jamalia Cup (4ª edição da Cup)", formato: "Jamalia Cup · Individual (8 MCs)", data: "23/05/27",
+        campeao: "Prado", vice: "Mano Ayron", placar: "3 a 1",
+        elenco: ["Prado", "Bonfim", "Mano Ayron", "EZ", "Dehat", "Snormax", "Punka", "Xamuel"],
+        chave: [["1ª rodada (suíço)", ["Prado 2 × 1 Bonfim", "Mano Ayron 2 × 0 EZ", "Dehat 2 × 0 Snormax", "Punka 0 × 2 Xamuel"]],
+                ["2ª rodada (suíço · 45s)", ["Prado 1 × 2 Mano Ayron — Mano Ayron 2-0 vai à semi, Prado 1-1 à repescagem", "Dehat 2 × 0 Xamuel — Dehat 2-0 vai à semi, Xamuel 1-1 à repescagem", "Bonfim 2 × 0 EZ — Bonfim 1-1 à repescagem, EZ 0-2 eliminado", "Snormax 2 × 0 Punka — Snormax 1-1 à repescagem, Punka 0-2 eliminado"]],
+                ["Repescagem (bate e volta · melhor de 3)", ["Prado 2 × 0 Xamuel — Prado à semi", "Bonfim 2 × 0 Snormax — Bonfim à semi"]],
+                ["Semifinais (melhor de 5)", ["Mano Ayron 3 × 0 Bonfim", "Dehat 1 × 3 Prado"]],
+                ["Grande final (melhor de 5)", ["Prado 3 × 1 Mano Ayron — Prado campeão"]]] },
+  19: { m: "2027-05", nome: "16ª Edição — Melhores do Mês (bate e volta)", formato: "Individual (12 MCs) · bate e volta", data: "30/05/27",
+        campeao: "Big Mike", vice: "Bask", placar: "2 a 1", regras: "Bate e volta em todos os rounds · formato da chave, julgamento e desempate PENDENTE",
+        elenco: ["Zuluzão", "Big Mike", "Bask", "Neo", "Apollo", "Devilzinha", "Kaemy", "Winnit", "Alice Gorette", "Lili", "Prado", "Mano Ayron"],
+        chave: [["1ª rodada · Triplo A", ["Zuluzão 1 × 2 Big Mike", "Bask 1 × 2 Zuluzão", "Big Mike 2 × 1 Bask", "1º Big Mike · 2º Zuluzão · 3º Bask"]],
+                ["1ª rodada · Triplo B", ["Neo 2 × 0 Devilzinha", "Apollo 2 × 0 Devilzinha", "Neo 1 × 2 Apollo", "1º Apollo · 2º Neo · 3º Devilzinha"]],
+                ["1ª rodada · Triplo C", ["Kaemy 2 × 0 Alice Gorette", "Winnit 2 × 0 Alice Gorette", "Winnit 1 × 2 Kaemy", "1º Kaemy · 2º Winnit · 3º Alice Gorette"]],
+                ["1ª rodada · Triplo D", ["Lili 2 × 0 Prado", "Mano Ayron 0 × 2 Prado", "Lili 1 × 2 Mano Ayron", "Classificação do Triplo D: PENDENTE"]],
+                ["2ª rodada · Triplo E", ["Big Mike 1 × 2 Apollo", "Apollo 1 × 2 Kaemy", "Kaemy 1 × 2 Big Mike", "Empate triplo (1 vitória e 1 derrota cada) — ordem definida nos desempates"]],
+                ["2ª rodada · Triplo F", ["Prado 1 × 2 Zuluzão", "Neo 1 × 2 Zuluzão", "Prado 2 × 0 Neo", "1º Zuluzão · 2º Prado · 3º Neo"]],
+                ["2ª rodada · Triplo G", ["Winnit 2 × 0 Lili", "Bask 2 × 0 Lili", "Winnit 1 × 2 Bask", "1º Bask · 2º Winnit · 3º Lili"]],
+                ["2ª rodada · Triplo H", ["Devilzinha 0 × 2 Mano Ayron", "Mano Ayron 2 × 0 Alice Gorette", "Devilzinha 2 × 1 Alice Gorette", "1º Mano Ayron · 2º Devilzinha · 3º Alice Gorette"]],
+                ["Desempates (bate e volta)", ["Big Mike 2 × 0 Kaemy", "Apollo 1 × 2 Big Mike"]],
+                ["Mata-mata", ["Semifinal 1: Big Mike 2 × 0 Zuluzão", "Semifinal 2: Mano Ayron 1 × 2 Bask", "Final: Big Mike 2 × 1 Bask — Big Mike campeão"]]] }
 };
 /* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
 const DET = {
@@ -176,19 +212,21 @@ const podio = e => `🏆 <b>${pend(e.campeao)}</b>` + (e.vice ? ` · 🥈 Vice: 
 const cupNaAba = e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="cup.html?mes=${e.m}"><span class="tag">Edição Cup</span><h3>${e.nome}</h3><p class="lbl">📅 ${pend(e.data)}</p><p>🏆 ${pend(e.campeao)}</p><span class="go" style="color:var(--red);font-weight:600;display:block;margin-top:12px">Ver na aba Cup →</span></a>`;
 /* Chaveamento separado por dia: abas 04/04, 11/04, 18/04 e 25/04 */
 function abasDias(chave) {
-  const ROT = { "04/04": "Grupo 1", "11/04": "Grupo 2", "18/04": "Eliminados", "25/04": "Grande Final" };
+  const ROT = { "04/04": "Grupo 1", "11/04": "Grupo 2", "18/04": "Eliminados", "25/04": "Grande Final", "02/05": "Fase de Grupos", "09/05": "Mata-Mata" };
   const dias = [...new Set(chave.map(c => c[0].slice(0, 5)))];
   if (!dias.length) return '';
   return `<div class="abaswrap"><div class="abas">${dias.map((d, k) => `<button class="${k ? '' : 'on'}" data-dia="${d}">Dia ${d}<small>${ROT[d] || ''}</small></button>`).join('')}</div>
     ${dias.map((d, k) => `<div class="painel" data-dia="${d}" ${k ? 'hidden' : ''}>${chave.filter(c => c[0].startsWith(d)).map(c => `<h4>${c[0].replace(/^\d\d\/\d\d · /, '')}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}</div>`).join('')}</div>`;
 }
+const rotC = e => e.fem ? (e.plural ? 'Campeãs' : 'Campeã') : 'Campeão';
+const rotV = e => e.fem ? (e.plural ? 'Vice-campeãs' : 'Vice-campeã') : 'Vice';
 function fichaCopa(e) {
   const local = e.local.replace(/\s—\sDomingo.*/, '');
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${e.staff.apresentacao} · DJ ${e.staff.dj} · organização ${e.staff.organizacao}</p>`;
   return card(e.nome, `<div>${e.temporada ? `<span class="tag">${e.temporada}</span>` : ''}<span class="tag">${e.formato}</span></div>
-    <p style="margin-top:14px">🏆 Campeão: <b>${pend(e.campeao)}</b></p><p>🥈 Vice: ${pend(e.vice)}</p>
+    <p style="margin-top:14px">🏆 ${rotC(e)}: <b>${pend(e.campeao)}</b></p><p>🥈 ${rotV(e)}: ${pend(e.vice)}</p>
     <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}${e.placar ? ` · Final ${e.placar}` : ''}</p>
-    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}${e.grupos ? `<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>` : `<p class="lbl" style="margin-top:10px"><b>Seleções / trios:</b> ${P}</p>`}${abasDias(e.chave || [])}</details>`);
+    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}${e.grupos ? `<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>` : e.selecoes ? `<p class="lbl" style="margin-top:10px"><b>Seleções:</b> 16 definidas, em 4 grupos de 4</p>` : `<p class="lbl" style="margin-top:10px"><b>Seleções / trios:</b> ${P}</p>`}${abasDias(e.chave || [])}</details>`);
 }
 function fichaEd(e) {
   if (e.copa) return fichaCopa(e);
@@ -197,8 +235,8 @@ function fichaEd(e) {
     ${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}`;
   const local = e.local ? e.local.replace(/\s—\sDomingo.*/, '') : null;
   return card(e.nome, `<div><span class="tag">${e.formato}</span>${e.recorte ? `<span class="tag">${e.recorte}</span>` : ''}</div>
-    <p style="margin-top:14px">🏆 ${e.fem ? 'Campeã' : 'Campeão'}: <b>${pend(e.campeao)}</b></p>
-    <p>${e.vice ? `🥈 ${e.fem ? 'Vice-campeã' : 'Vice'}: ${pend(e.vice)}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
+    <p style="margin-top:14px">🏆 ${rotC(e)}: <b>${pend(e.campeao)}</b></p>
+    <p>${e.vice ? `🥈 ${rotV(e)}: ${pend(e.vice)}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
     <p class="lbl meta2">📅 ${pend(e.data)} · 📍 ${pend(local)}${e.placar ? ` · Final ${e.placar}` : ''}</p>
     <details class="chave"><summary>Ver equipe, elenco e chaveamento</summary>${miolo}</details>`);
 }
@@ -491,6 +529,7 @@ function render() {
     html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(e => (page === 'edicoes' && e.cup) ? cupNaAba(e) : fichaEd(e)).join('')}</div>`).join('');
     const copa = lista.find(e => e.copa);
     if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma · ${copa.nome}</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>${c.resultado ? `<p style="margin-top:10px">${pend(c.resultado)}</p>` : ''}`)).join('')}</div>`;
+    if (page === 'edicoes' && copa && copa.selecoes) html += `<div class="bloco">📋 Grupos e seleções · 16 trios</div><p class="lbl" style="margin-bottom:14px">🏆 campeã · 🥈 vice · ✅ classificada às quartas</p><div class="grid" style="margin-bottom:60px">${copa.selecoes.map(g => card(g.nome, g.times.map(t => `<p style="margin-top:10px"><b>${t[0]} ${t[1]}</b> ${t[4]} <span class="lbl">${t[3]}</span><br><span class="lbl">${t[2]}</span></p>`).join(''))).join('')}</div>`;
     if (page === 'edicoes' && copa && copa.grupos) {
       const def = copa.grupos.reduce((n, g) => n + g.mcs.length, 0);
       html += `<div class="bloco">📋 Grupos · ${def}/32 MCs definidos</div><p class="lbl" style="margin-bottom:14px">🏆 campeão do grupo · 🥈 vice · ✅ classificado à Grande Final</p><div class="grid" style="margin-bottom:60px">${copa.grupos.map(g => card(g.nome, `<div>${g.mcs.map(m => `<span class="chip${g.dest?.[m] ? ' ok' : ''}">${m}${g.dest?.[m] ? ' ' + g.dest[m] : ''}</span>`).join('')}${'<span class="chip pend">A definir</span>'.repeat(g.vagas)}</div>`)).join('')}</div>`;
