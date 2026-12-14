@@ -85,7 +85,20 @@ const ED = {
         grupos: [
           { nome: "Grupo 1 · 04/04 · 16 MCs", mcs: ["KLJR", "Negrote", "Araps", "Baueb", "Luh do Click", "Naia", "Devilzinha", "BTC", "Eletrobob", "Kairós", "Vick Vi", "Mano Ayron", "Saboó", "Glaubin", "Lecroy", "Blackoutt"], vagas: 0, dest: { "Negrote": "🏆", "Naia": "🥈", "Araps": "✅", "Devilzinha": "✅" } },
           { nome: "Grupo 2 · 11/04 · 16 MCs", mcs: ["Youngui", "Snormax", "Ravena", "Jorgin", "WL", "WM", "Bask", "Billy", "Havel", "Subene", "Hope", "Hogue", "Rico Mesquita", "Ronnin", "Ariel", "Maria"], vagas: 0, dest: { "WL": "🏆", "Youngui": "🥈", "Ravena": "✅", "Billy": "✅" } }
-        ] }
+        ] },
+  16: { m: "2027-05", copa: true, nome: "Copa do Mundo de Rima (Trios)", formato: "Trios · 16 seleções (16 trios)",
+        periodo: "02/05/27 a 09/05/27", data: "09/05/27", campeao: "PENDENTE", vice: "PENDENTE",
+        cronograma: [
+          { data: "02/05/27", titulo: "Fase de Grupos", texto: "16 trios / 16 seleções.", regra: "Vai até 5 (3x0 elimina) · 2 primeiros rounds de trio e depois X1" },
+          { data: "09/05/27", titulo: "Mata-Mata", texto: "Fase eliminatória da Copa do Mundo de Rima.", regra: "Vai até 5 (3x0 elimina) · 2 primeiros rounds de trio e depois X1" }
+        ],
+        regulamento: [["Placar / critério", "Vai até 5 (3x0 elimina)"], ["Rounds", "2 primeiros rounds de trio e depois X1"], ["Dinâmica", "Rounds temáticos de acordo com o confronto dos países (ex.: Holanda x Japão = história dos dois países)"]] },
+  17: { m: "2027-05", nome: "Venenosas Duplas (45s)", formato: "Duplas · recorte Venenosas · 45s", data: "16/05/27",
+        campeao: "PENDENTE", vice: "PENDENTE", regras: "45s · demais detalhes de chave e julgamento PENDENTE" },
+  18: { m: "2027-05", cup: true, nome: "Jamalia Cup (maio)", formato: "Jamalia Cup · 8 entradas (individual, duplas ou trios: PENDENTE)", data: "23/05/27",
+        campeao: "PENDENTE", vice: "PENDENTE" },
+  19: { m: "2027-05", nome: "Melhores do Mês — Maio", formato: "Bate e volta · fechamento do mês", data: "30/05/27",
+        campeao: "PENDENTE", vice: "PENDENTE", regras: "Bate e volta · elenco e detalhes PENDENTE" }
 };
 /* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
 const DET = {
@@ -160,7 +173,7 @@ Object.keys(ED).sort((x, y) => x - y).forEach(k => {
 
 const podio = e => `🏆 <b>${pend(e.campeao)}</b>` + (e.vice ? ` · 🥈 Vice: ${pend(e.vice)}` : e.sobre ? ` · ⚔️ Campeão sobre: ${e.sobre}` : '');
 /* Na aba Edições, as edições Cup aparecem só como atalho (o conteúdo completo fica na aba Cup) */
-const cupNaAba = e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="cup.html?mes=${e.m}"><span class="tag">Edição Cup</span><h3>${e.nome}</h3><p>🏆 ${e.campeao}</p><span class="go" style="color:var(--red);font-weight:600;display:block;margin-top:12px">Ver na aba Cup →</span></a>`;
+const cupNaAba = e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="cup.html?mes=${e.m}"><span class="tag">Edição Cup</span><h3>${e.nome}</h3><p class="lbl">📅 ${pend(e.data)}</p><p>🏆 ${pend(e.campeao)}</p><span class="go" style="color:var(--red);font-weight:600;display:block;margin-top:12px">Ver na aba Cup →</span></a>`;
 /* Chaveamento separado por dia: abas 04/04, 11/04, 18/04 e 25/04 */
 function abasDias(chave) {
   const ROT = { "04/04": "Grupo 1", "11/04": "Grupo 2", "18/04": "Eliminados", "25/04": "Grande Final" };
@@ -172,10 +185,10 @@ function abasDias(chave) {
 function fichaCopa(e) {
   const local = e.local.replace(/\s—\sDomingo.*/, '');
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${e.staff.apresentacao} · DJ ${e.staff.dj} · organização ${e.staff.organizacao}</p>`;
-  return card(e.nome, `<div><span class="tag">${e.temporada}</span><span class="tag">${e.formato}</span></div>
+  return card(e.nome, `<div>${e.temporada ? `<span class="tag">${e.temporada}</span>` : ''}<span class="tag">${e.formato}</span></div>
     <p style="margin-top:14px">🏆 Campeão: <b>${pend(e.campeao)}</b></p><p>🥈 Vice: ${pend(e.vice)}</p>
     <p class="lbl meta2">📅 ${e.periodo} · 📍 ${local}${e.placar ? ` · Final ${e.placar}` : ''}</p>
-    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>${abasDias(e.chave || [])}</details>`);
+    <details class="chave"><summary>Ver equipe e chaveamento completo</summary>${equipe}${e.grupos ? `<p class="lbl" style="margin-top:10px"><b>Grupos:</b> ${e.grupos.reduce((n, g) => n + g.mcs.length, 0)} de 32 MCs definidos${e.grupos.reduce((n, g) => n + g.mcs.length, 0) < 32 ? ` · restante: ${P}` : ''}</p>` : `<p class="lbl" style="margin-top:10px"><b>Seleções / trios:</b> ${P}</p>`}${abasDias(e.chave || [])}</details>`);
 }
 function fichaEd(e) {
   if (e.copa) return fichaCopa(e);
@@ -184,8 +197,8 @@ function fichaEd(e) {
     ${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}`;
   const local = e.local ? e.local.replace(/\s—\sDomingo.*/, '') : null;
   return card(e.nome, `<div><span class="tag">${e.formato}</span>${e.recorte ? `<span class="tag">${e.recorte}</span>` : ''}</div>
-    <p style="margin-top:14px">🏆 ${e.fem ? 'Campeã' : 'Campeão'}: <b>${e.campeao}</b></p>
-    <p>${e.vice ? `🥈 ${e.fem ? 'Vice-campeã' : 'Vice'}: ${e.vice}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
+    <p style="margin-top:14px">🏆 ${e.fem ? 'Campeã' : 'Campeão'}: <b>${pend(e.campeao)}</b></p>
+    <p>${e.vice ? `🥈 ${e.fem ? 'Vice-campeã' : 'Vice'}: ${pend(e.vice)}` : `⚔️ Campeão sobre: ${e.sobre}`}</p>
     <p class="lbl meta2">📅 ${pend(e.data)} · 📍 ${pend(local)}${e.placar ? ` · Final ${e.placar}` : ''}</p>
     <details class="chave"><summary>Ver equipe, elenco e chaveamento</summary>${miolo}</details>`);
 }
@@ -477,8 +490,8 @@ function render() {
     let html = lista.length ? '' : `<h2 class="mestit">${nomeMes(mes)}</h2><div class="panel" style="margin-bottom:60px"><h3>Nenhuma edição registrada ${P}</h3></div>`;
     html += grupos.map(m => `<h2 class="mestit">${nomeMes(m)}</h2><div class="grid" style="margin-bottom:60px">${lista.filter(e => e.m === m).map(e => (page === 'edicoes' && e.cup) ? cupNaAba(e) : fichaEd(e)).join('')}</div>`).join('');
     const copa = lista.find(e => e.copa);
-    if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma da Copa Under</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>${c.resultado ? `<p style="margin-top:10px">${pend(c.resultado)}</p>` : ''}`)).join('')}</div>`;
-    if (page === 'edicoes' && copa) {
+    if (page === 'edicoes' && copa) html += `<div class="bloco">📅 Cronograma · ${copa.nome}</div><div class="grid" style="margin-bottom:60px">${copa.cronograma.map(c => card(c.titulo, `<span class="tag">${c.data}</span><p style="margin-top:10px">${c.texto}</p><p class="lbl">${c.regra}</p>${c.resultado ? `<p style="margin-top:10px">${pend(c.resultado)}</p>` : ''}`)).join('')}</div>`;
+    if (page === 'edicoes' && copa && copa.grupos) {
       const def = copa.grupos.reduce((n, g) => n + g.mcs.length, 0);
       html += `<div class="bloco">📋 Grupos · ${def}/32 MCs definidos</div><p class="lbl" style="margin-bottom:14px">🏆 campeão do grupo · 🥈 vice · ✅ classificado à Grande Final</p><div class="grid" style="margin-bottom:60px">${copa.grupos.map(g => card(g.nome, `<div>${g.mcs.map(m => `<span class="chip${g.dest?.[m] ? ' ok' : ''}">${m}${g.dest?.[m] ? ' ' + g.dest[m] : ''}</span>`).join('')}${'<span class="chip pend">A definir</span>'.repeat(g.vagas)}</div>`)).join('')}</div>`;
     }
@@ -493,10 +506,11 @@ function render() {
         ["Rodada 2", "Confrontos por campanha · 45s · melhor de 3"],
         ["Sistema suíço", "2-0 vai direto à semi · 1-1 vai à repescagem · 0-2 está fora"],
         ["Repescagem", "Mata-mata · bate e volta · melhor de 3"],
-        ["Semifinal e final", "Melhor de 5: caixa de objetos, round temático, easy mode (10s), hard mode (5s) e acapella"],
-        ["Trios", "Bate e volta X1"]
+        ["Semifinal e final", "Melhor de 5: caixa de objetos, round temático, easy mode (palavra trocando a cada 10s em 1 min), hard mode (palavra trocando a cada 5s) e acapella"],
+        ["Trios", "Todos os rounds em bate e volta X1"],
+        ["Julgamento e desempate", "PENDENTE"]
       ];
-      html += `<h2>Regulamento da Cup</h2><div class="rules">${R.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${r[1]}</p>`)).join('')}</div>`;
+      html += `<h2>Regulamento da Cup</h2><div class="rules">${R.map(r => card(`<span style="color:var(--red)">${r[0]}</span>`, `<p>${pend(r[1])}</p>`)).join('')}</div>`;
     }
     main.innerHTML = html;
   }
