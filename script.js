@@ -59,7 +59,7 @@ const ED = {
   14: { m: "2027-03", nome: "Melhores do Mês — Março (nº da edição PENDENTE)", formato: "Melhores do Mês", data: null,
         campeao: "Barreto MC", vice: "Big Mike", placar: "2 a 1", regras: "Fase de grupos → semifinal → final · demais regras PENDENTE",
         chave: [["Semifinais", ["Levinsk 0 × 2 Big Mike"]], ["Grande final", ["Big Mike 1 × 2 Barreto MC — Barreto MC campeão (virada)"]]] },
-  15: { m: "2027-04", copa: true, nome: "Copa Under", temporada: "2ª Temporada · duração de 1 mês (abril)", formato: "32 MCs · 2 grupos de 16",
+  15: { m: "2027-04", copa: true, nome: "Copa Under", temporada: "2ª Temporada · Copa de 1 mês (abril)", formato: "32 MCs · 2 grupos de 16",
         periodo: "04/04/27 a 25/04/27", data: "25/04/27", campeao: "WL", vice: "Araps", placar: "2 a 0",
         cronograma: [
           { data: "04/04/27", titulo: "Classificatória — Grupo 1", texto: "16 MCs. Os 4 semifinalistas vão para a Final do dia 25/04.", regra: "45s", resultado: "🏆 Negrote (campeão do grupo) · 🥈 Naia (vice-campeã) · classificados: Negrote, Naia, Araps e Devilzinha" },
@@ -134,7 +134,24 @@ const ED = {
                 ["2ª rodada · Triplo G", ["Winnit 2 × 0 Lili", "Bask 2 × 0 Lili", "Winnit 1 × 2 Bask", "1º Bask · 2º Winnit · 3º Lili"]],
                 ["2ª rodada · Triplo H", ["Devilzinha 0 × 2 Mano Ayron", "Mano Ayron 2 × 0 Alice Gorette", "Devilzinha 2 × 1 Alice Gorette", "1º Mano Ayron · 2º Devilzinha · 3º Alice Gorette"]],
                 ["Desempates (bate e volta)", ["Big Mike 2 × 0 Kaemy", "Apollo 1 × 2 Big Mike"]],
-                ["Mata-mata", ["Semifinal 1: Big Mike 2 × 0 Zuluzão", "Semifinal 2: Mano Ayron 1 × 2 Bask", "Final: Big Mike 2 × 1 Bask — Big Mike campeão"]]] }
+                ["Mata-mata", ["Semifinal 1: Big Mike 2 × 0 Zuluzão", "Semifinal 2: Mano Ayron 1 × 2 Bask", "Final: Big Mike 2 × 1 Bask — Big Mike campeão"]]] },
+  20: { m: "2027-06", nome: "17ª Edição — Bate e Volta (boombap)", formato: "Bate e volta (boombap) · 16 MCs", data: "06/06/27",
+        campeao: "Prado", vice: "Vitu", placar: "2 a 0",
+        elenco: ["Prado", "Mano Ayron", "Ariel", "Punka", "Naia", "Sofia", "Laura", "Dehat", "Grafitteh", "Ronnin", "Hayato", "Magrão", "Levinsk", "Vitu", "Japa", "Glaubin"],
+        chave: [["Oitavas de final", ["Prado 2 × 0 Mano Ayron", "Ariel 2 × 0 Punka", "Naia 2 × 0 Sofia", "Laura 0 × 2 Dehat", "Grafitteh 1 × 2 Ronnin", "Hayato 1 × 2 Magrão", "Levinsk 0 × 2 Vitu", "Japa 2 × 0 Glaubin"]], ["Quartas de final", ["Prado 2 × 0 Ariel", "Naia 1 × 2 Dehat", "Ronnin 1 × 2 Magrão", "Vitu 2 × 1 Japa"]], ["Semifinais", ["Prado 2 × 0 Dehat", "Magrão 1 × 2 Vitu"]], ["Grande final", ["Prado 2 × 0 Vitu — Prado campeão"]]] },
+  21: { m: "2027-06", cancelada: true, nome: "18ª Edição", formato: "Bate e volta (boombap)", data: "PENDENTE" },
+  22: { m: "2027-06", nome: "19ª Edição — Bate e Volta (boombap)", formato: "Bate e volta (boombap) · 16 MCs", data: "13/06/27",
+        campeao: "WL", vice: "Tito", placar: "2 a 1",
+        elenco: ["Devilzinha", "Levinsk", "Luh do Click", "MT", "WL", "WM", "Ravena", "Araps", "Negrote", "Glaubin", "Prado", "Bonfim", "Havel", "Jeffe", "Duda", "Tito"],
+        chave: [["Oitavas de final", ["Devilzinha 2 × 1 Levinsk", "Luh do Click 2 × 1 MT", "WL 2 × 0 WM", "Ravena 2 × 1 Araps", "Negrote 2 × 0 Glaubin", "Prado 2 × 0 Bonfim", "Havel 1 × 2 Jeffe", "Duda 1 × 2 Tito"]], ["Quartas de final", ["Devilzinha 1 × 2 Luh do Click", "WL 2 × 0 Ravena", "Negrote 1 × 2 Prado (TRETA!!)", "Jeffe 1 × 2 Tito"]], ["Semifinais", ["Luh do Click 1 × 2 WL", "Prado 1 × 2 Tito"]], ["Grande final", ["WL 2 × 1 Tito — WL campeão"]]] },
+  23: { m: "2027-06", nome: "20ª Edição — Bate e Volta (boombap)", formato: "Bate e volta (boombap) · 16 MCs", data: "20/06/27",
+        campeao: "Japa", vice: "Xamuel", placar: "2 a 1",
+        elenco: ["Vitu", "Japa", "BTC", "Dehat", "Bonfim", "EZ", "Vick Vi", "Mano Ayron", "Xamuel", "Coral", "Blackoutt", "Havel", "Jeffe", "Glaubin", "Acuca", "Bobby Mídia"],
+        chave: [["Oitavas de final", ["Vitu 0 × 2 Japa", "BTC 1 × 2 Dehat", "Bonfim 2 × 0 EZ", "Vick Vi 0 × 2 Mano Ayron", "Xamuel 2 × 0 Coral", "Blackoutt 1 × 2 Havel", "Jeffe 2 × 0 Glaubin", "Acuca 1 × 2 Bobby Mídia"]], ["Quartas de final", ["Japa 2 × 1 Dehat", "Bonfim 2 × 1 Mano Ayron", "Xamuel 2 × 0 Havel", "Jeffe 2 × 0 Bobby Mídia"]], ["Semifinais", ["Japa 2 × 0 Bonfim", "Xamuel 2 × 1 Jeffe"]], ["Grande final", ["Japa 2 × 1 Xamuel — Japa campeão"]]] },
+  24: { m: "2027-06", nome: "21ª Edição — Encerramento da Temporada (bate e volta · boombap)", formato: "Bate e volta (boombap) · 16 MCs", data: "27/06/27",
+        campeao: "Youngui", vice: "Devilzinha", placar: "2 a 0",
+        elenco: ["WL", "MT", "Japa", "Vitu", "Acuca", "Bobby Mídia", "Ninja", "Devilzinha", "Ariel", "Zuluzão", "Bask", "Grafitteh", "Youngui", "Rank", "Frizzy", "Hellbala"],
+        chave: [["Oitavas de final", ["WL 1 × 2 MT", "Japa 2 × 0 Vitu", "Acuca 2 × 0 Bobby Mídia", "Ninja 1 × 2 Devilzinha", "Ariel 2 × 0 Zuluzão", "Bask 2 × 1 Grafitteh", "Youngui 2 × 0 Rank", "Frizzy 1 × 2 Hellbala"]], ["Quartas de final", ["MT 1 × 2 Japa", "Acuca 0 × 2 Devilzinha", "Ariel 1 × 2 Bask", "Youngui 2 × 1 Hellbala"]], ["Semifinais", ["Japa 1 × 2 Devilzinha", "Bask 1 × 2 Youngui"]], ["Grande final", ["Devilzinha 0 × 2 Youngui — Youngui campeão"]]] }
 };
 /* ---------- Elenco e chaveamento completo — janeiro e fevereiro ---------- */
 const DET = {
@@ -230,6 +247,7 @@ function fichaCopa(e) {
 }
 function fichaEd(e) {
   if (e.copa) return fichaCopa(e);
+  if (e.cancelada) return card(e.nome, `<div><span class="tag">${e.formato}</span><span class="tag">⛈️ Cancelada</span></div><p style="margin-top:14px">⛈️ Edição cancelada por conta de tempestade.</p><p class="lbl meta2">📅 ${pend(e.data)} · 📍 Centro de Barueri</p>`);
   const equipe = `<p class="lbl" style="margin-top:10px"><b>Equipe:</b> apresentação ${pend(e.staff?.apresentacao)} · DJ ${pend(e.staff?.dj)} · organização ${pend(e.staff?.organizacao)}</p>`;
   const miolo = `${equipe}${e.elenco ? `<p class="lbl" style="margin-top:10px"><b>Elenco:</b> ${e.elenco.join(' · ')}</p>` : ''}
     ${(e.chave || []).map(c => `<h4>${c[0]}</h4><ul>${c[1].map(l => `<li>${pend(l)}</li>`).join('')}</ul>`).join('')}`;
@@ -421,9 +439,9 @@ const RANKING = {
 
 const RANKINGS = {
   1: RANKING,
-  2: { temporada: 2, meses: ["Abril"], ano: 2027, duracao: "1 mês", lista: null },
-  3: { temporada: 3, meses: null, ano: 2027, lista: null },
-  4: { temporada: 4, meses: null, ano: 2027, lista: null }
+  2: { temporada: 2, meses: ["Abril", "Maio", "Junho"], ano: 2027, lista: null },
+  3: { temporada: 3, meses: ["Julho", "Agosto", "Setembro"], ano: 2027, lista: null },
+  4: { temporada: 4, meses: ["Outubro", "Novembro", "Dezembro"], ano: 2027, lista: null }
 };
 
 /* ---------- Mês selecionado (URL > localStorage > mês mais recente com dados) ---------- */
@@ -584,7 +602,7 @@ function render() {
     stage.onmouseleave = () => go(i);
     go(0);
     const eds = edsDoMes();
-    $('resumos').innerHTML = eds.length ? eds.map(e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="${e.cup ? 'cup' : 'edicoes'}.html?mes=${mes}"><span class="tag">${e.periodo || pend(e.data)}</span><h3 style="margin-top:12px">${e.nome}</h3><p>${podio(e)}</p></a>`).join('') : `<div class="panel"><h3>Resumos ${P}</h3></div>`;
+    $('resumos').innerHTML = eds.length ? eds.map(e => `<a class="panel card" style="text-decoration:none;color:var(--txt)" href="${e.cup ? 'cup' : 'edicoes'}.html?mes=${mes}"><span class="tag">${e.periodo || pend(e.data)}</span><h3 style="margin-top:12px">${e.nome}</h3><p>${e.cancelada ? '⛈️ Cancelada por tempestade' : podio(e)}</p></a>`).join('') : `<div class="panel"><h3>Resumos ${P}</h3></div>`;
   }
 
   if (page === 'ranking') {
